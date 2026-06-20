@@ -394,7 +394,7 @@ const FootingDesignStudy = () => {
               </div>
               <div className="flex-1 w-full bg-[#f0ebe0]">
                 <iframe 
-                  src="/outputs/rcc_isolated_footing_3d.html" 
+                  src="outputs/rcc_isolated_footing_3d.html" 
                   className="w-full h-full border-none"
                   title="3D Footing Interaction"
                 />
