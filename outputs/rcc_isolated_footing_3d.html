@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>RCC Isolated Sloped Footing — 3D Structural Detail</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+#wrap{width:100%;height:100vh;position:relative;overflow:hidden;background:#f0ebe0;font-family:Georgia,'Times New Roman',serif;}
+#cv3d{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;}
+#cv3d:active{cursor:grabbing;}
+/* Header */
+#hdr{position:absolute;top:0;left:0;right:0;z-index:20;background:rgba(36,20,6,0.93);backdrop-filter:blur(8px);color:#f5f0e8;padding:7px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+#hdr h1{font-size:11.5px;letter-spacing:.3px;}
+#hdr p{font-size:8.5px;opacity:.6;letter-spacing:.3px;}
+.btns{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;}
+.btn{padding:4px 10px;font-size:9.5px;font-family:Georgia,serif;cursor:pointer;border-radius:3px;border:none;transition:all .15s;white-space:nowrap;}
+.b1{background:#c88828;color:#f5f0e8;}.b1:hover{background:#e09838;}
+.b2{background:rgba(255,255,255,.12);color:#f5f0e8;border:1px solid rgba(200,136,40,.5);}.b2:hover{background:rgba(200,136,40,.2);}
+.b3{background:#2870c8;color:#f5f0e8;}.b3:hover{background:#3880d8;}
+/* Info Panel */
+#ipanel{position:absolute;top:44px;right:0;bottom:0;z-index:20;width:260px;background:rgba(248,244,238,.97);border-left:1px solid #d0bfa0;transform:translateX(100%);transition:transform .28s ease;display:flex;flex-direction:column;overflow:hidden;}
+#ipanel.open{transform:translateX(0);}
+.iph{background:#3a2a1a;color:#f5f0e8;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
+.iph h2{font-size:11px;}
+.ipcl{background:none;border:none;color:#f5f0e8;font-size:20px;cursor:pointer;line-height:1;}
+.ipb{padding:13px 14px;overflow-y:auto;flex:1;}
+.ipf{margin-bottom:11px;}
+.ipl{font-size:8.5px;color:#9a7a58;text-transform:uppercase;letter-spacing:.7px;margin-bottom:2px;}
+.ipv{font-size:10px;color:#3a2a1a;line-height:1.7;}
+.ips{color:#2870c8;font-weight:bold;font-size:10.5px;}
+.ipn{color:#5a4030;}
+.ipr{color:#6a5040;font-size:9.5px;}
+.tag{display:inline-block;padding:2px 7px;border-radius:3px;font-size:8.5px;margin:1.5px 1px;}
+.tg{background:#f0fbf0;color:#1a6a20;border:.5px solid #90cc90;}
+.tr{background:#fff0f0;color:#8a2020;border:.5px solid #e0a0a0;}
+.to{background:#fff5ec;color:#8a4010;border:.5px solid #e0c090;}
+/* Tooltip */
+#tip3d{position:absolute;z-index:30;background:rgba(36,20,6,.9);color:#f5f0e8;padding:4px 10px;border-radius:3px;font-size:9px;pointer-events:none;opacity:0;transition:opacity .1s;white-space:nowrap;top:0;left:0;}
+/* Legend */
+#leg3d{position:absolute;bottom:44px;left:10px;z-index:10;background:rgba(248,244,238,.95);border:.5px solid #d0bfa0;border-radius:6px;padding:8px 11px;}
+.lr3{display:flex;align-items:center;gap:6px;margin:2px 0;font-size:8.5px;color:#5a4030;}
+.ld3{width:20px;height:4px;border-radius:2px;flex-shrink:0;}
+/* Bottom info bar */
+#bbar{position:absolute;bottom:0;left:0;right:0;z-index:20;background:rgba(242,237,228,.95);border-top:1px solid #d0bfa0;padding:6px 14px;font-size:9.5px;color:#6a5040;line-height:1.5;}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="cv3d"></canvas>
+  <!-- Header -->
+  <div id="hdr">
+    <div><h1>🏗 RCC Isolated Sloped Footing — 3D Detail (IS 456:2000)</h1>
+    <p>Drag=Orbit · Scroll=Zoom · Hover=Highlight · Click=Inspect</p></div>
+    <div class="btns">
+      <button class="btn b1" id="bConc">🔲 Solid Concrete</button>
+      <button class="btn b2" id="bExpl">💥 Exploded</button>
+      <button class="btn b2" id="bXo">🔴 X-Mesh</button>
+      <button class="btn b2" id="bYo">🟢 Y-Mesh</button>
+      <button class="btn b2" id="bAll">⬜ All</button>
+      <button class="btn b3" id="bRst">↺ Reset</button>
+    </div>
+  </div>
+  <!-- Info Panel -->
+  <div id="ipanel">
+    <div class="iph"><h2 id="iptitle">Component</h2><button class="ipcl" id="ipcl">×</button></div>
+    <div class="ipb">
+      <div class="ipf"><div class="ipl">Component</div><div class="ipv" id="ipname">—</div></div>
+      <div class="ipf"><div class="ipl">Specifications</div><div class="ipv ips" id="ipspecs">—</div></div>
+      <div class="ipf"><div class="ipl">Structural Function</div><div class="ipv ipn" id="ipfn">—</div></div>
+      <div class="ipf"><div class="ipl">IS Code Reference</div><div class="ipv ipr" id="ipref">—</div></div>
+      <div id="iptags"></div>
+    </div>
+  </div>
+  <!-- Tooltip -->
+  <div id="tip3d"></div>
+  <!-- Legend -->
+  <div id="leg3d">
+    <div style="font-size:10px;font-weight:bold;color:#3a2a1a;margin-bottom:5px;">Reinforcement Legend</div>
+    <div class="lr3"><div class="ld3" style="background:#cc2020;"></div>X-Mesh 12mm Ø @ 150mm</div>
+    <div class="lr3"><div class="ld3" style="background:#28a050;"></div>Y-Mesh 12mm Ø @ 150mm</div>
+    <div class="lr3"><div class="ld3" style="background:#2870c8;"></div>Column bars 20mm+16mm Ø</div>
+    <div class="lr3"><div class="ld3" style="background:#e08820;"></div>Lateral ties 8mm Ø @ 150</div>
+    <div class="lr3"><div class="ld3" style="background:#a02888;"></div>L-shoe anchor 300mm</div>
+    <div class="lr3"><div class="ld3" style="background:#c8c0b0;height:8px;border:.5px solid #a09880;border-radius:1px;"></div>Concrete (toggle solid/transparent)</div>
+  </div>
+  <!-- Bottom bar -->
+  <div id="bbar">Click any element to inspect · Footing · X-Mesh · Y-Mesh · Column Bars · Ties · L-Shoe</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+'use strict';
+const wrap=document.getElementById('wrap'),cv=document.getElementById('cv3d');
+const tip=document.getElementById('tip3d');
+let W=window.innerWidth, H=window.innerHeight;
+
+// ── Scale: 1 unit = 100mm ─────────────────────────────────────────────
+const FB=20,FH_e=2,FH_c=5,FlatW=5;
+const ColW=4,ColH=10,CV_f=0.5,CV_c=0.4;
+const BAR_SM=1.5,r12=0.06,r8=0.04,r20=0.10,r16=0.08;
+const SHOE=3.0,HOOK=1.0;
+
+// ── Renderer / Scene / Camera ─────────────────────────────────────────
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(W,H);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.08;
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0xe8e2d5);
+scene.fog=new THREE.FogExp2(0xe8e2d5,0.009);
+
+const camera=new THREE.PerspectiveCamera(46,W/H,0.1,300);
+camera.position.set(32,28,42);
+
+const oc=new THREE.OrbitControls(camera,cv);
+oc.target.set(0,4,0);
+oc.enableDamping=true;oc.dampingFactor=0.07;
+oc.minDistance=5;oc.maxDistance=150;
+
+// ── Lights ────────────────────────────────────────────────────────────
+scene.add(new THREE.AmbientLight(0xfff8ef,0.62));
+const sun=new THREE.DirectionalLight(0xffe8b0,1.28);
+sun.position.set(26,52,32);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+sun.shadow.camera.left=-20;sun.shadow.camera.right=20;
+sun.shadow.camera.top=22;sun.shadow.camera.bottom=-8;
+sun.shadow.camera.far=110;scene.add(sun);
+const fill=new THREE.DirectionalLight(0xc4dcff,.28);fill.position.set(-16,10,-20);scene.add(fill);
+const rim=new THREE.DirectionalLight(0xffd0a0,.14);rim.position.set(12,-4,28);scene.add(rim);
+
+// ── Groups ────────────────────────────────────────────────────────────
+const concGrp=new THREE.Group(),xGrp=new THREE.Group(),yGrp=new THREE.Group();
+const colGrp=new THREE.Group(),tieGrp=new THREE.Group(),shoeGrp=new THREE.Group();
+[concGrp,xGrp,yGrp,colGrp,tieGrp,shoeGrp].forEach(g=>scene.add(g));
+const allHit=[];
+let concSolid=false,exploded=false,expTgt=0,expCur=0;
+let hovMesh=null,outMesh=null;
+
+// ── Materials ─────────────────────────────────────────────────────────
+const TRANS=0.14,SOLID=0.90;
+function mkCM(){return new THREE.MeshPhongMaterial({color:0xcac2b5,shininess:5,transparent:true,opacity:TRANS,side:THREE.DoubleSide,depthWrite:false});}
+const mX  =new THREE.MeshPhongMaterial({color:0xcc2020,shininess:88,specular:0xffaaaa});
+const mY  =new THREE.MeshPhongMaterial({color:0x28a050,shininess:88,specular:0x88ffaa});
+const mCol=new THREE.MeshPhongMaterial({color:0x2870c8,shininess:88,specular:0x88b8ff});
+const mTie=new THREE.MeshPhongMaterial({color:0xe08820,shininess:88,specular:0xffd080});
+const mSho=new THREE.MeshPhongMaterial({color:0xa02888,shininess:88,specular:0xddaaff});
+const mSoil=new THREE.MeshLambertMaterial({color:0xb8a870});
+const mOut=new THREE.MeshBasicMaterial({color:0x00ff88,side:THREE.BackSide});
+
+// ── Geometry helpers ──────────────────────────────────────────────────
+function cyY(l,r){const g=new THREE.CylinderGeometry(r,r,l,8);return g;}
+function cyX(l,r){const g=new THREE.CylinderGeometry(r,r,l,8);g.applyMatrix4(new THREE.Matrix4().makeRotationZ(Math.PI/2));return g;}
+function cyZ(l,r){const g=new THREE.CylinderGeometry(r,r,l,8);g.applyMatrix4(new THREE.Matrix4().makeRotationX(Math.PI/2));return g;}
+function mkM(geo,mat,px,py,pz,grp,info){
+  const m=new THREE.Mesh(geo,mat.clone());
+  m.position.set(px,py,pz);m.castShadow=true;m.receiveShadow=false;
+  m.userData={...info};grp.add(m);allHit.push(m);return m;
+}
+function mkC(geo,px,py,pz,info){
+  const m=new THREE.Mesh(geo,mkCM());
+  m.position.set(px,py,pz);m.castShadow=true;m.receiveShadow=true;
+  m.userData={...info};concGrp.add(m);allHit.push(m);return m;
+}
+
+// ── Info data ─────────────────────────────────────────────────────────
+const D={
+  foot:{name:'Sloped Footing Pad — RC Concrete',
+    specs:'Base: 2000×2000mm | Edge depth: 200mm | Centre depth: 500mm | Flat top: 500×500mm',
+    fn:'Sloped (non-prismatic) profile reduces concrete volume while maintaining required 500mm depth at column face. Slope carries load to soil efficiently. Effective depth d = 500−50 = 450mm. Two-way cantilever slab action from column face to edge.',
+    ref:'IS 456:2000, Cl. 34.1.2 — Min edge ≥150mm; Cl. 34.2.3 — BM at column face; Cl. 34.2.4 — Punching at d/2',
+    tags:['tg:Min edge ≥150mm','to:Punching perimeter at d/2=225mm from col face','tr:τ_c punching = 0.25√fck']},
+  col:{name:'Column Stub 400×400mm — RC',
+    specs:'400×400mm; H=1000mm; 8 longitudinal bars; lateral ties 8mm @ 150mm',
+    fn:'Carries factored column load Pu to footing. Bearing check at column face: Pu/Ac ≤ 0.45fck. Starter bars extend into footing with L-shoe. Lateral ties confine core and prevent buckling of vertical bars.',
+    ref:'IS 456:2000, Cl. 39.3; Cl. 34.4 — Load transfer; Cover=40mm to ties',
+    tags:['tg:Starter bars integral with footing mesh','to:Bearing check: Pu/Ac ≤ 0.45fck','tr:Cover 40mm to ties']},
+  xm:{name:'X-Direction Bottom Mesh — Layer 1 (Lowest)',
+    specs:'12mm Ø @ 150mm c/c; Full footing width minus 2×cover; 100mm upward U-hooks at edges',
+    fn:'Resists tensile bending stress from upward soil pressure pu. Critical BM at column face = pu×B×((L−b)/2)²/2. X-bars run in longer plan direction placed FIRST (at lowest position). Upward hooks at edges prevent bar end anchorage failure. Cover = 50mm from soffit.',
+    ref:'IS 456:2000, Cl. 34.3.1 — Square footing uniform distribution; Cl. 26.2.2 — Hook anchorage; Cover=50mm',
+    tags:['tr:TENSION FACE — bottom of footing','tg:Upward 100mm hooks at all edges','to:Effective depth d_x = 500−50−6 = 444mm']},
+  ym:{name:'Y-Direction Bottom Mesh — Layer 2 (On top of X)',
+    specs:'12mm Ø @ 150mm c/c; Placed directly on top of X-bars; 100mm upward U-hooks',
+    fn:'Resists tensile bending in Y-direction (perpendicular to X-bars). Placed on top of X-bars so effective depth d_y = d_x − 12mm. For square footing both directions carry equal moments so uniform spacing used. Hooks improve edge anchorage.',
+    ref:'IS 456:2000, Cl. 34.3.1; d_y = 444−12 = 432mm; Same area Ast as X-direction for square',
+    tags:['tr:TENSION FACE — bottom','tg:Rests on X-bars — slightly less effective depth','to:Both directions equal for square plan']},
+  cb:{name:'Column Longitudinal / Starter Bars',
+    specs:'4 corner bars: 20mm Ø; 4 face bars: 16mm Ø; Total 8 bars; Cover=40mm',
+    fn:'Carry axial compression + bending from column above. These "starter bars" cast continuously from footing base through column. Critical check: Ast provided ≥ 0.8% of gross column area. Bars extend down to footing mesh, then bend 90° into L-shoe. Development length ≥ Ld = 600mm must be available.',
+    ref:'IS 456:2000, Cl. 26.5.3.1 — Ast min=0.8%Ag; Cl. 26.2.1 — Ld calculation; Cover=40mm',
+    tags:['tg:Continuous from footing base through column','to:Check: Ast ≥ 0.8% of 400×400=1280mm²','tr:L-shoe mandatory — see Shoe detail']},
+  tie:{name:'Column Lateral Ties — 8mm Ø @ 150mm c/c',
+    specs:'8mm Ø closed rectangular loops; 150mm c/c; 135° seismic hooks; From footing top',
+    fn:'Prevent vertical bars from buckling under compression. Provide core concrete confinement improving ductility. 135° hooks (per IS 13920) engage into core — 90° hooks straighten and fail under seismic. Tie pitch ≤ min(col. dim., 16×bar dia, 300mm) = min(400, 256, 300) = 256mm; use 150mm.',
+    ref:'IS 456:2000, Cl. 26.5.3.2 — Tie pitch; IS 13920:2016 — 135° seismic hooks; Cover=40mm',
+    tags:['tr:135° seismic hooks — mandatory','tg:Pitch 150mm (conservative < 256mm limit)','to:Min 3 ties for column stub of 1000mm']},
+  shoe:{name:'L-Shoe / Horizontal Anchor — CRITICAL DETAIL',
+    specs:'90° bend at base of each starter bar; Horizontal leg = 300mm tied to bottom mesh',
+    fn:'MOST CRITICAL DETAIL: Each starter bar bends 90° at bottom forming 300mm horizontal shoe. Shoe rests on top of footing bottom mesh and is wire-tied. Purpose: (1) Provides anchorage beyond straight Ld. (2) Resists upward pull during seismic uplift. (3) Distributes bar force into mesh zone. Anchorage value of 90° bend = 8φ per IS 456.',
+    ref:'IS 456:2000, Cl. 26.2.2 — 90° bend = 8φ = 8×20 = 160mm bonus; SP 34 Fig.5.1 — Shoe detail',
+    tags:['tr:NEVER OMIT — shoe prevents bar pull-out','tg:Horizontal leg ≥ 300mm','to:Must be wire-tied to footing mesh']}
+};
+
+// ── BUILD SLOPED FOOTING ──────────────────────────────────────────────
+function buildFooting(){
+  const half=FB/2,N=24,step=FB/N;
+  const verts=[],idx=[];
+  function h(x,z){const ax=Math.abs(x),az=Math.abs(z);const fw=FlatW/2;const dx=Math.max(0,ax-fw)/(half-fw);const dz=Math.max(0,az-fw)/(half-fw);const d=Math.max(dx,dz);return FH_c-d*(FH_c-FH_e);}
+  function quad(a,b,c,d_){const base=verts.length/3;[a,b,c,d_].forEach(v=>{verts.push(v.x,v.y,v.z);});idx.push(base,base+1,base+2,base,base+2,base+3);}
+  const V=THREE.Vector3;
+  // Bottom
+  quad(new V(-half,0,-half),new V(half,0,-half),new V(half,0,half),new V(-half,0,half));
+  // Top grid
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++){
+    const x0=-half+i*step,z0=-half+j*step,x1=x0+step,z1=z0+step;
+    quad(new V(x0,h(x0,z0),z0),new V(x1,h(x1,z0),z0),new V(x1,h(x1,z1),z1),new V(x0,h(x0,z1),z1));
+  }
+  // Side walls
+  for(let i=0;i<N;i++){const x0=-half+i*step,x1=x0+step;
+    quad(new V(x0,0,-half),new V(x1,0,-half),new V(x1,h(x1,-half),-half),new V(x0,h(x0,-half),-half));
+    quad(new V(x0,0,half),new V(x0,h(x0,half),half),new V(x1,h(x1,half),half),new V(x1,0,half));
+  }
+  for(let j=0;j<N;j++){const z0=-half+j*step,z1=z0+step;
+    quad(new V(-half,0,z0),new V(-half,h(-half,z0),z0),new V(-half,h(-half,z1),z1),new V(-half,0,z1));
+    quad(new V(half,0,z0),new V(half,0,z1),new V(half,h(half,z1),z1),new V(half,h(half,z0),z0));
+  }
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(verts),3));
+  geo.setIndex(idx);geo.computeVertexNormals();
+  mkC(geo,0,0,0,D.foot);
+}
+
+function buildColumn(){
+  mkC(new THREE.BoxGeometry(ColW,ColH,ColW),0,FH_c+ColH/2,0,D.col);
+}
+
+function buildSoil(){
+  const g=new THREE.BoxGeometry(28,0.5,28);
+  const m=new THREE.Mesh(g,mSoil);m.position.set(0,-0.75,0);m.receiveShadow=true;
+  m.userData=D.foot;scene.add(m);allHit.push(m);
+  const grid=new THREE.GridHelper(34,34,0xc0b8a0,0xccc4b0);grid.position.y=-0.51;scene.add(grid);
+}
+
+// ── BOTTOM MESHES ─────────────────────────────────────────────────────
+function buildXMesh(){
+  const y=CV_f+r12,span=FB-2*CV_f;
+  const nB=Math.floor(span/BAR_SM)+1;
+  for(let i=0;i<nB;i++){
+    const z=-FB/2+CV_f+r12+i*BAR_SM;if(z>FB/2-CV_f+0.01)break;
+    mkM(cyX(span,r12),mX,0,y,z,xGrp,D.xm);
+    mkM(cyY(HOOK,r12),mX,-span/2,y+HOOK/2,z,xGrp,D.xm);
+    mkM(cyY(HOOK,r12),mX,+span/2,y+HOOK/2,z,xGrp,D.xm);
+  }
+}
+function buildYMesh(){
+  const y=CV_f+r12*3,span=FB-2*CV_f;
+  const nB=Math.floor(span/BAR_SM)+1;
+  for(let i=0;i<nB;i++){
+    const x=-FB/2+CV_f+r12+i*BAR_SM;if(x>FB/2-CV_f+0.01)break;
+    mkM(cyZ(span,r12),mY,x,y,0,yGrp,D.ym);
+    mkM(cyY(HOOK,r12),mY,x,y+HOOK/2,-span/2,yGrp,D.ym);
+    mkM(cyY(HOOK,r12),mY,x,y+HOOK/2,+span/2,yGrp,D.ym);
+  }
+}
+
+// ── COLUMN BARS + L-SHOE ──────────────────────────────────────────────
+function buildColBars(){
+  const yBase=CV_f+r12*3+0.05,yTop=FH_c+ColH-CV_c,len=yTop-yBase;
+  const h2=ColW/2-CV_c;
+  const corners=[[-1,-1],[-1,+1],[+1,-1],[+1,+1]];
+  const faces=[[0,-1],[0,+1],[-1,0],[+1,0]];
+  corners.forEach(([sx,sz])=>{
+    mkM(cyY(len,r20),mCol,sx*h2,yBase+len/2,sz*h2,colGrp,D.cb);
+    // L-shoe
+    mkM(cyX(SHOE,r20),mSho,sx*h2+sx*SHOE/2,yBase,sz*h2,shoeGrp,D.shoe);
+    mkM(cyZ(SHOE,r20),mSho,sx*h2,yBase,sz*h2+sz*SHOE/2,shoeGrp,D.shoe);
+  });
+  faces.forEach(([sx,sz])=>{
+    mkM(cyY(len,r16),mCol,sx*h2,yBase+len/2,sz*h2,colGrp,D.cb);
+    if(sx===0){mkM(cyZ(SHOE,r16),mSho,0,yBase,sz*h2+sz*SHOE/2,shoeGrp,D.shoe);}
+    else{mkM(cyX(SHOE,r16),mSho,sx*h2+sx*SHOE/2,yBase,0,shoeGrp,D.shoe);}
+  });
+}
+
+// ── LATERAL TIES ──────────────────────────────────────────────────────
+function buildTies(){
+  const h2=ColW/2-CV_c,y0=FH_c+0.2,yTop=FH_c+ColH-CV_c,sp=1.5;
+  const nT=Math.floor((yTop-y0)/sp)+1;
+  for(let i=0;i<nT;i++){
+    const ty=y0+i*sp;
+    mkM(cyX(ColW-CV_c*2,r8),mTie,0,ty,-h2,tieGrp,D.tie);
+    mkM(cyX(ColW-CV_c*2,r8),mTie,0,ty,+h2,tieGrp,D.tie);
+    mkM(cyZ(ColW-CV_c*2,r8),mTie,-h2,ty,0,tieGrp,D.tie);
+    mkM(cyZ(ColW-CV_c*2,r8),mTie,+h2,ty,0,tieGrp,D.tie);
+    // 135° hook stubs
+    mkM(cyY(0.28,r8),mTie,-h2,ty+0.14,-h2,tieGrp,D.tie);
+    mkM(cyY(0.28,r8),mTie,+h2,ty+0.14,+h2,tieGrp,D.tie);
+  }
+}
+
+// ── RAYCASTING / INTERACTION ──────────────────────────────────────────
+const ray=new THREE.Raycaster();
+const mPos=new THREE.Vector2();
+
+function getRect(){return cv.getBoundingClientRect();}
+function setMouse(e){
+  const r=getRect();
+  mPos.x=((e.clientX-r.left)/r.width)*2-1;
+  mPos.y=-((e.clientY-r.top)/r.height)*2+1;
+}
+function hitList(){return allHit.filter(m=>m.visible&&m.parent&&m.parent.visible);}
+
+cv.addEventListener('mousemove',e=>{
+  setMouse(e);
+  ray.setFromCamera(mPos,camera);
+  const hits=ray.intersectObjects(hitList());
+  if(hits.length){
+    const h=hits[0].object;
+    if(h!==hovMesh){
+      if(outMesh){scene.remove(outMesh);outMesh=null;}
+      hovMesh=h;
+      const og=new THREE.Mesh(h.geometry,mOut.clone());
+      og.position.copy(h.position);og.rotation.copy(h.rotation);
+      og.scale.multiplyScalar(1.07);og.userData={isOutline:true};
+      outMesh=og;scene.add(og);
+    }
+    tip.textContent=h.userData.name||'Element';
+    tip.style.left=(e.clientX+14)+'px';
+    tip.style.top=(e.clientY-8)+'px';
+    tip.style.opacity='1';cv.style.cursor='pointer';
+  } else {
+    if(outMesh){scene.remove(outMesh);outMesh=null;}hovMesh=null;
+    tip.style.opacity='0';cv.style.cursor='grab';
+  }
+});
+
+cv.addEventListener('click',e=>{
+  setMouse(e);
+  ray.setFromCamera(mPos,camera);
+  const hits=ray.intersectObjects(hitList());
+  if(!hits.length)return;
+  const d=hits[0].object.userData;
+  document.getElementById('iptitle').textContent=d.name||'—';
+  document.getElementById('ipname').textContent=d.name||'—';
+  document.getElementById('ipspecs').textContent=d.specs||'—';
+  document.getElementById('ipfn').textContent=d.fn||'—';
+  document.getElementById('ipref').textContent=d.ref||'—';
+  const tgEl=document.getElementById('iptags');tgEl.innerHTML='';
+  (d.tags||[]).forEach(t=>{
+    const[cls,lbl]=t.split(':');
+    const sp=document.createElement('span');
+    sp.className='tag '+(cls==='tr'?'tr':cls==='to'?'to':'tg');
+    sp.textContent=lbl;tgEl.appendChild(sp);
+  });
+  document.getElementById('ipanel').classList.add('open');
+  document.getElementById('bbar').textContent=d.name+' — '+d.specs;
+});
+document.getElementById('ipcl').onclick=()=>document.getElementById('ipanel').classList.remove('open');
+
+// ── BUTTONS ───────────────────────────────────────────────────────────
+document.getElementById('bConc').onclick=function(){
+  concSolid=!concSolid;
+  concGrp.traverse(m=>{if(m.isMesh&&m.material){m.material.opacity=concSolid?SOLID:TRANS;m.material.depthWrite=concSolid;}});
+  this.textContent=concSolid?'🫥 Transparent':'🔲 Solid Concrete';
+};
+document.getElementById('bExpl').onclick=function(){
+  exploded=!exploded;expTgt=exploded?9:0;
+  this.textContent=exploded?'🔗 Collapse':'💥 Exploded';
+};
+document.getElementById('bXo').onclick=()=>{
+  xGrp.visible=true;yGrp.visible=false;colGrp.visible=false;tieGrp.visible=false;shoeGrp.visible=false;
+};
+document.getElementById('bYo').onclick=()=>{
+  xGrp.visible=false;yGrp.visible=true;colGrp.visible=false;tieGrp.visible=false;shoeGrp.visible=false;
+};
+document.getElementById('bAll').onclick=()=>{
+  [xGrp,yGrp,colGrp,tieGrp,shoeGrp].forEach(g=>g.visible=true);
+};
+document.getElementById('bRst').onclick=()=>{
+  camera.position.set(32,28,42);oc.target.set(0,4,0);oc.update();
+};
+
+// ── RESIZE ────────────────────────────────────────────────────────────
+window.addEventListener('resize',()=>{
+  W=window.innerWidth; H=window.innerHeight;
+  renderer.setSize(W,H);camera.aspect=W/H;camera.updateProjectionMatrix();
+});
+
+// ── ANIMATE ───────────────────────────────────────────────────────────
+function animate(){
+  requestAnimationFrame(animate);
+  oc.update();
+  expCur+=(expTgt-expCur)*0.07;
+  concGrp.position.y=expCur*1.9;
+  colGrp.position.y=expCur*0.9;
+  tieGrp.position.y=expCur*0.9;
+  shoeGrp.position.y=expCur*0.4;
+  yGrp.position.y=-expCur*0.35;
+  xGrp.position.y=-expCur*0.7;
+  if(outMesh&&hovMesh){
+    const wp=new THREE.Vector3();hovMesh.getWorldPosition(wp);
+    outMesh.position.copy(wp);outMesh.rotation.copy(hovMesh.rotation);
+  }
+  renderer.render(scene,camera);
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────
+buildSoil();buildFooting();buildColumn();
+buildXMesh();buildYMesh();buildColBars();buildTies();
+animate();
+})();
+</script>
+</body>
+</html>
