@@ -392,130 +392,560 @@ const Textbook = () => {
           </div>
         </div>
 
-        {/* 1.8 Typical RCC Cross Section of T-Beam */}
-        <div className="space-y-4 text-sm leading-relaxed text-[#5a4030]">
-          <h2 className="text-lg font-bold text-[#3a2a1a] border-b border-[#d8cebb] pb-1">
-            1.8 Typical RCC Cross Section (T-Beam Detail)
-          </h2>
-          <p>
-            A T-Beam consists of a top slab (flange) cast monolithically with a rib (web). The diagram below illustrates a typical cross section of a T-beam showing longitudinal tension reinforcement, shear stirrups, spacer chairs, and key design dimensions:
-          </p>
 
-          <div className="bg-white p-6 rounded-xl border border-[#cdc0aa] shadow-sm flex flex-col items-center gap-4">
-            <svg viewBox="0 0 420 260" className="w-full max-w-[480px] bg-[#FAF8F5] border border-dashed border-[#d8cebb] rounded-lg">
-              {/* T-Beam Concrete Profile */}
-              <path 
-                d="M 40,50 L 380,50 L 380,90 L 260,90 L 260,210 C 260,213 257,215 255,215 L 165,215 C 163,215 160,213 160,211 L 160,90 L 40,90 Z" 
-                fill="#F3ECE0" 
-                stroke="#5a4030" 
-                strokeWidth="2" 
-              />
-              <text x="210" y="145" fontSize="12" fill="#5a4030" fontWeight="bold" textAnchor="middle" opacity="0.6">M30 CONCRETE</text>
-
-              {/* STIRRUP */}
-              <rect x="168" y="93" width="84" height="112" rx="4" fill="none" stroke="#dc2626" strokeWidth="2" />
-              <path d="M 190,93 C 190,90 200,80 205,80" fill="none" stroke="#dc2626" strokeWidth="2" />
-              <path d="M 230,93 C 230,90 220,80 215,80" fill="none" stroke="#dc2626" strokeWidth="2" />
-
-              {/* MAIN TENSION REBARS (3 phi 20) */}
-              <circle cx="180" cy="195" r="7" fill="#1e293b" />
-              <circle cx="210" cy="195" r="7" fill="#1e293b" />
-              <circle cx="240" cy="195" r="7" fill="#1e293b" />
-
-              {/* HANGER BARS AT TOP CORNERS */}
-              <circle cx="180" cy="105" r="5" fill="#475569" stroke="#fff" strokeWidth="0.5" />
-              <circle cx="240" cy="105" r="5" fill="#475569" stroke="#fff" strokeWidth="0.5" />
-
-              {/* FLANGE STEEL (10 mm @ 100mm c/c) */}
-              <line x1="45" y1="83" x2="375" y2="83" stroke="#4a3423" strokeWidth="2" />
-              <circle cx="60" cy="74" r="3" fill="#4a3423" />
-              <circle cx="100" cy="74" r="3" fill="#4a3423" />
-              <circle cx="140" cy="74" r="3" fill="#4a3423" />
-              <circle cx="280" cy="74" r="3" fill="#4a3423" />
-              <circle cx="320" cy="74" r="3" fill="#4a3423" />
-              <circle cx="360" cy="74" r="3" fill="#4a3423" />
-
-              {/* CRANK BARS IN FLANGE WINGS */}
-              <path d="M 45,83 L 130,55" fill="none" stroke="#4a3423" strokeWidth="2" />
-              <path d="M 375,83 L 290,55" fill="none" stroke="#4a3423" strokeWidth="2" />
-              <circle cx="85" cy="69" r="3" fill="#4a3423" />
-              <circle cx="125" cy="57" r="3" fill="#4a3423" />
-              <circle cx="335" cy="69" r="3" fill="#4a3423" />
-              <circle cx="295" cy="57" r="3" fill="#4a3423" />
-
-              {/* CHAIR SPACERS */}
-              <path d="M 130,55 L 135,83" fill="none" stroke="#78350f" strokeWidth="1.5" />
-              <path d="M 290,55 L 285,83" fill="none" stroke="#78350f" strokeWidth="1.5" />
-
-              {/* DIMENSIONS */}
-              <line x1="160" y1="230" x2="260" y2="230" stroke="#475569" strokeWidth="1.2" />
-              <line x1="160" y1="225" x2="160" y2="235" stroke="#475569" strokeWidth="1.2" />
-              <line x1="260" y1="225" x2="260" y2="235" stroke="#475569" strokeWidth="1.2" />
-              <text x="210" y="244" fontSize="11" fill="#475569" fontWeight="bold" textAnchor="middle">Web width (b)</text>
-
-              <line x1="395" y1="50" x2="395" y2="90" stroke="#475569" strokeWidth="1.2" />
-              <line x1="390" y1="50" x2="400" y2="50" stroke="#475569" strokeWidth="1.2" />
-              <line x1="390" y1="90" x2="400" y2="90" stroke="#475569" strokeWidth="1.2" />
-              <text x="408" y="75" fontSize="11" fill="#475569" fontWeight="bold" textAnchor="start">t</text>
-
-              <line x1="15" y1="50" x2="15" y2="195" stroke="#0284c7" strokeWidth="1.2" strokeDasharray="2,2" />
-              <line x1="10" y1="50" x2="20" y2="50" stroke="#0284c7" strokeWidth="1.2" />
-              <line x1="10" y1="195" x2="20" y2="195" stroke="#0284c7" strokeWidth="1.2" />
-              <text x="8" y="130" fontSize="11" fill="#0284c7" fontWeight="bold" textAnchor="end" transform="rotate(-90, 8, 130)">Eff. depth (d)</text>
-
-              {/* CALLOUT LABELS */}
-              <path d="M 10,79 Q 30,79 43,81" fill="none" stroke="#475569" strokeWidth="0.8" />
-              <text x="8" y="73" fontSize="10" fill="#475569" fontWeight="bold">10 mm @ 100mm c/c (Flange Steel)</text>
-
-              <path d="M 120,110 L 175,106" fill="none" stroke="#475569" strokeWidth="0.8" />
-              <circle cx="175" cy="106" r="1.5" fill="#475569" />
-              <text x="115" y="113" fontSize="10" fill="#475569" fontStyle="italic" textAnchor="end">Fe 250 hanger bars</text>
-
-              <path d="M 132,69 Q 150,115 155,123" fill="none" stroke="#78350f" strokeWidth="0.8" />
-              <circle cx="132" cy="69" r="1.5" fill="#78350f" />
-              <text x="160" y="132" fontSize="10" fill="#78350f" fontWeight="bold">Chair spacer support</text>
-
-              <path d="M 285,115 L 252,118" fill="none" stroke="#dc2626" strokeWidth="0.8" strokeDasharray="1,1" />
-              <circle cx="252" cy="118" r="1.5" fill="#dc2626" />
-              <text x="290" y="118" fontSize="10" fill="#dc2626" fontWeight="bold">Stirrups</text>
-
-              <path d="M 320,195 Q 260,195 247,195" fill="none" stroke="#1e293b" strokeWidth="0.8" />
-              <circle cx="247" cy="195" r="1.5" fill="#1e293b" />
-              <text x="325" y="198" fontSize="10" fill="#1e293b" fontWeight="bold">3 phi 20 tension bars</text>
-            </svg>
-            <p className="text-xs text-[#7a5a30] italic font-medium">
-              Fig 1.1: Typical X-Section details of Monolithic T-beam showing flange rein., bottom tension steel, spacer chairs, and key variables (t, d, b).
-            </p>
-          </div>
-        </div>
       </section>
 
       {/* Chapter 2 */}
       <section className="space-y-6">
         <h2 className="text-xl font-bold text-[#3a2a1a] flex items-center gap-2">
-          <Scale className="w-6 h-6" />
-          Chapter 2: Working Stress Design
+          <Scale className="w-6 h-6 text-amber-700" />
+          Chapter 2: Working Stress Method (WSM) / Modular Ratio / Allowable Stress Method
         </h2>
 
-        <div className="space-y-4 text-sm text-[#5a4030]">
+        {/* Overview & History */}
+        <div className="space-y-4 text-sm leading-relaxed text-[#5a4030]">
           <h3 className="font-bold text-[#3a2a1a] border-l-4 border-[#7a4820] pl-3 py-1">
-            2.1 Basic Assumptions in WSM
+            Overview &amp; History
           </h3>
-          <ul className="list-disc list-inside space-y-2 text-xs">
-            <li>Plane sections normal to the axis remain plane after bending.</li>
-            <li>The stress-strain relationship is linear under working loads.</li>
-            <li>Tensile strength of concrete is ignored.</li>
-            <li>Modular ratio (<InlineMath math="m" />) transforms steel into concrete area.</li>
-          </ul>
+          <div className="bg-white/60 p-4 rounded-xl border border-[#cdc0aa] space-y-2">
+            <ul className="list-disc list-inside space-y-1.5 text-xs">
+              <li><strong>Timeline:</strong> Widely used between 1900 – 1960.</li>
+              <li><strong>Standard Code Reference:</strong> Detailed in <strong>Annex B of IS 456:2000</strong>.</li>
+              <li><strong>Common Applications:</strong> Primarily used in structures like Bunkers, Silos, and <em>Pani Tyanki</em> (Water Reservoirs) where cracking must be minimized.</li>
+            </ul>
+          </div>
+        </div>
 
+        <hr className="border-[#d8cebb]" />
+
+        {/* Assumptions of WSM */}
+        <div className="space-y-4 text-sm leading-relaxed text-[#5a4030]">
           <h3 className="font-bold text-[#3a2a1a] border-l-4 border-[#7a4820] pl-3 py-1">
-            2.2 Working Load & Permissible Stresses
+            Assumptions of WSM
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="p-4 bg-amber-50/30 border border-[#cdc0aa] rounded-xl space-y-2 text-xs">
+              <p><strong>1. Plane Sections Remain Plane:</strong> A plane section remains plane before and after bending. This implies that strain is linear across the depth, and stress is directly proportional to the distance from the Neutral Axis (<InlineMath math="NA" />).</p>
+              <p><strong>2. Perfect Bond:</strong> The bond between concrete and steel is perfect. Therefore, the strain in steel equals the strain in the surrounding concrete (<InlineMath math="\varepsilon_s = \varepsilon_c" />).</p>
+            </div>
+            <div className="p-4 bg-amber-50/30 border border-[#cdc0aa] rounded-xl space-y-2 text-xs">
+              <p><strong>3. Tensile Strength:</strong> Concrete is assumed to be completely cracked in the tension zone; all tensile stresses are carried entirely by the steel reinforcement, none by the concrete.</p>
+              <p><strong>4. Hooke's Law:</strong> Both steel and concrete behave elastically and obey Hooke's Law (<InlineMath math="\text{Stress} \propto \text{Strain}" />). There are no initial residual stresses in the materials.</p>
+            </div>
+          </div>
+          <div className="p-4 bg-white/60 border border-[#cdc0aa] rounded-xl text-xs">
+            <p><strong>5. Constant Elastic Modulus:</strong> The Young's Modulus of Elasticity for both steel (<InlineMath math="E_s" />) and concrete (<InlineMath math="E_c" />) remains constant.</p>
+          </div>
+        </div>
+
+        <hr className="border-[#d8cebb]" />
+
+        {/* Modular Ratio (m) */}
+        <div className="space-y-4 text-sm leading-relaxed text-[#5a4030]">
+          <h3 className="font-bold text-[#3a2a1a] border-l-4 border-[#7a4820] pl-3 py-1">
+            Modular Ratio (<InlineMath math="m" />)
           </h3>
           <p className="text-xs">
-            Structures are designed to carry actual loads without exceeding permissible stresses (<InlineMath math="\sigma_{permissible}" />).
+            The modular ratio converts the steel area into an equivalent concrete area.
           </p>
-          <div className="p-3 bg-white/50 border border-[#cdc0aa] rounded-lg">
-             <BlockMath math="\sigma_{permissible} = \frac{Ultimate\ Strength}{Factor\ of\ Safety}" />
+          <div className="p-4 bg-[#3a2a1a] text-[#f5f0e8] rounded-xl shadow-md">
+            <BlockMath math="\text{Actual Modulus Ratio } (m) = \frac{E_s}{E_c}" />
+          </div>
+
+          <div className="bg-white/60 p-4 rounded-xl border border-[#cdc0aa] space-y-3">
+            <p className="font-bold text-xs text-[#3a2a1a]">Material Constants:</p>
+            <ul className="list-disc list-inside space-y-1.5 text-xs">
+              <li><strong>Steel Modulus (<InlineMath math="E_s" />):</strong> <InlineMath math="2 \times 10^5 \text{ N/mm}^2" /> (or <InlineMath math="2 \times 10^{11} \text{ N/m}^2" />)</li>
+              <li><strong>Concrete Modulus (<InlineMath math="E_c" />):</strong> <InlineMath math="5700\sqrt{f_{ck}} \text{ N/mm}^2" /> <span className="text-[#7a5a30] italic">*(Note: As per older versions/notes; modern IS 456 uses <InlineMath math="5000\sqrt{f_{ck}}" />)*</span></li>
+            </ul>
+            <p className="font-bold text-xs text-[#3a2a1a] pt-1">Code-defined Modular Ratio (Annex B, IS 456:2000):</p>
+            <div className="p-3 bg-amber-50/50 border border-amber-100 rounded-lg">
+              <BlockMath math="m = \frac{280}{3\sigma_{cbc}}" />
+            </div>
+            <p className="text-[11px] text-[#7a5a30] italic">Where <InlineMath math="\sigma_{cbc}" /> is the permissible compressive stress of concrete in bending.</p>
+          </div>
+        </div>
+
+        <hr className="border-[#d8cebb]" />
+
+        {/* Classification of RCC Beams */}
+        <div className="space-y-4 text-sm leading-relaxed text-[#5a4030]">
+          <h3 className="font-bold text-[#3a2a1a] border-l-4 border-[#7a4820] pl-3 py-1">
+            Classification of RCC Beams
+          </h3>
+          
+          <h4 className="font-bold text-[#3a2a1a] text-xs">1. Based on Reinforcement Location</h4>
+          <ul className="list-disc list-inside space-y-1.5 text-xs pl-2">
+            <li><strong>Singly Reinforced Beam:</strong> Reinforcement is provided only in the tension zone.</li>
+            <li><strong>Doubly Reinforced Beam:</strong> Reinforcement is provided in both the tension and compression zones.</li>
+          </ul>
+
+          <div className="p-4 bg-amber-50/40 border border-[#cdc0aa] rounded-xl space-y-2">
+            <h5 className="font-bold text-xs text-[#7a4820]">Why Doubly Reinforced Sections are Provided:</h5>
+            <ol className="list-decimal list-inside space-y-1 text-xs">
+              <li>When the cross-sectional depth is restricted due to functional or architectural/aesthetic requirements.</li>
+              <li>To resist load reversals caused by dynamic forces like earthquakes or wind.</li>
+              <li>When the structural design moment exceeds the maximum balancing moment capacity (<InlineMath math="M > M_{\text{bal}}" /> or <InlineMath math="M_u > M_{u,\text{lim}}" />) of a singly reinforced section.</li>
+              <li>To enhance the overall ductility of the beam section.</li>
+              <li>To hold up shear stirrups securely and ease practical construction issues.</li>
+              <li>To satisfy serviceability criteria by reducing long-term deformations (creep and shrinkage).</li>
+            </ol>
+          </div>
+
+          <h4 className="font-bold text-[#3a2a1a] text-xs mt-4">2. Based on Shape</h4>
+          <p className="text-xs">Beams can be classified by their geometric cross-sections:</p>
+          <div className="grid grid-cols-4 gap-2 text-center text-xs">
+            <div className="p-2 bg-white rounded-lg border border-[#cdc0aa]">Rectangular</div>
+            <div className="p-2 bg-white rounded-lg border border-[#cdc0aa]">Circular</div>
+            <div className="p-2 bg-white rounded-lg border border-[#cdc0aa]">T-Beams</div>
+            <div className="p-2 bg-white rounded-lg border border-[#cdc0aa]">L-Beams</div>
+          </div>
+
+          {/* Figure 2.1: Structural Shape Sketches for Beams */}
+          <div className="bg-white p-6 rounded-xl border border-[#cdc0aa] shadow-sm flex flex-col items-center gap-4">
+            <div className="text-center space-y-1">
+              <h5 className="font-bold text-sm text-[#3a2a1a]">Structural Shape Sketches for Beams</h5>
+              <p className="text-[11px] text-[#7a5a30] italic">Common RCC beam geometries and cross sections</p>
+            </div>
+            
+            <svg viewBox="0 0 600 210" className="w-full max-w-[540px] bg-[#FAF8F5] border border-dashed border-[#d8cebb] rounded-lg">
+              {/* Shape 1: Standard Beam */}
+              <g transform="translate(10, 0)">
+                <rect x="35" y="45" width="80" height="80" fill="#F3ECE0" stroke="#7a4820" strokeWidth="2" rx="2" />
+                <text x="75" y="155" fontSize="11" fill="#3a2a1a" fontWeight="bold" textAnchor="middle">Standard</text>
+                <text x="75" y="170" fontSize="11" fill="#3a2a1a" fontWeight="bold" textAnchor="middle">Beam</text>
+              </g>
+
+              {/* Shape 2: Column / Round Beam */}
+              <g transform="translate(10, 0)">
+                <circle cx="225" cy="85" r="40" fill="#F3ECE0" stroke="#7a4820" strokeWidth="2" />
+                <text x="225" y="155" fontSize="11" fill="#3a2a1a" fontWeight="bold" textAnchor="middle">Column /</text>
+                <text x="225" y="170" fontSize="11" fill="#3a2a1a" fontWeight="bold" textAnchor="middle">Round Beam</text>
+              </g>
+
+              {/* Shape 3: Monolithic Slab-Beam */}
+              <g transform="translate(10, 0)">
+                <path 
+                  d="M 325,45 L 425,45 L 425,70 L 395,70 L 395,125 L 355,125 L 355,70 L 325,70 Z" 
+                  fill="#F3ECE0" 
+                  stroke="#7a4820" 
+                  strokeWidth="2" 
+                />
+                <text x="375" y="155" fontSize="11" fill="#3a2a1a" fontWeight="bold" textAnchor="middle">Monolithic</text>
+                <text x="375" y="170" fontSize="11" fill="#3a2a1a" fontWeight="bold" textAnchor="middle">Slab-Beam</text>
+              </g>
+
+              {/* Shape 4: End-Spanning Beam */}
+              <g transform="translate(10, 0)">
+                <path 
+                  d="M 485,45 L 565,45 L 565,125 L 525,125 L 525,70 L 485,70 Z" 
+                  fill="#F3ECE0" 
+                  stroke="#7a4820" 
+                  strokeWidth="2" 
+                />
+                <text x="525" y="155" fontSize="11" fill="#3a2a1a" fontWeight="bold" textAnchor="middle">End-Spanning</text>
+                <text x="525" y="170" fontSize="11" fill="#3a2a1a" fontWeight="bold" textAnchor="middle">Beam</text>
+              </g>
+            </svg>
+            <p className="text-xs text-[#7a5a30] italic font-medium">
+              Fig 2.1: Key geometric outlines of reinforced concrete members in practice.
+            </p>
+          </div>
+
+          <h4 className="font-bold text-[#3a2a1a] text-xs mt-4">3. Based on Reinforcement Quantity</h4>
+          <p className="text-xs">Beams are classified into three types depending on how much steel is provided relative to a perfectly balanced design:</p>
+          
+          <div className="overflow-x-auto rounded-xl border border-[#cdc0aa] bg-white">
+            <table className="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr className="bg-[#5a4030] text-amber-50 text-[11px]">
+                  <th className="p-2.5 border-b border-[#cdc0aa] font-bold">Feature / Type</th>
+                  <th className="p-2.5 border-b border-[#cdc0aa] font-bold">Balanced Section</th>
+                  <th className="p-2.5 border-b border-[#cdc0aa] font-bold">Under-Reinforced Section</th>
+                  <th className="p-2.5 border-b border-[#cdc0aa] font-bold">Over-Reinforced Section</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#cdc0aa] text-[#4a3423] font-medium bg-amber-50/10 text-[11px]">
+                <tr>
+                  <td className="p-2.5 font-bold bg-[#fcf8f2]">Failure Characteristics</td>
+                  <td className="p-2.5">Concrete and steel reach their maximum allowable limits simultaneously at ultimate load.</td>
+                  <td className="p-2.5">Steel reaches its permissible stress limit first.</td>
+                  <td className="p-2.5">Concrete reaches its permissible stress limit first.</td>
+                </tr>
+                <tr>
+                  <td className="p-2.5 font-bold bg-[#fcf8f2]">Failure Mode</td>
+                  <td className="p-2.5">Sudden/Simultaneous</td>
+                  <td className="p-2.5 font-bold text-emerald-700">Ductile Failure <span className="font-normal">(gives warning through cracks)</span></td>
+                  <td className="p-2.5 font-bold text-red-700 font-bold">Brittle Failure <span className="font-normal">(sudden collapse without warning)</span></td>
+                </tr>
+                <tr>
+                  <td className="p-2.5 font-bold bg-[#fcf8f2]">Steel Amount</td>
+                  <td className="p-2.5">Ideal / Balanced quantity</td>
+                  <td className="p-2.5">Less steel than the balanced section</td>
+                  <td className="p-2.5">More steel than the balanced section</td>
+                </tr>
+                <tr>
+                  <td className="p-2.5 font-bold bg-[#fcf8f2]">Neutral Axis Depth (<InlineMath math="x" />)</td>
+                  <td className="p-2.5"><InlineMath math="x = x_c" /> (or <InlineMath math="x_u" />)</td>
+                  <td className="p-2.5"><InlineMath math="x < x_c" /></td>
+                  <td className="p-2.5"><InlineMath math="x > x_c" /></td>
+                </tr>
+                <tr>
+                  <td className="p-2.5 font-bold bg-[#fcf8f2]">Moment of Resistance</td>
+                  <td className="p-2.5"><InlineMath math="\text{MOR} = C \cdot z = T \cdot z" /></td>
+                  <td className="p-2.5"><InlineMath math="\text{MOR} = T \cdot z" /></td>
+                  <td className="p-2.5"><InlineMath math="\text{MOR} = C \cdot z" /></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="text-[10px] text-[#7a5a30] italic pl-1">*(Where <InlineMath math="C" /> = Total Compressive Force, <InlineMath math="T" /> = Total Tensile Force, <InlineMath math="z" /> = Lever Arm, and <InlineMath math="x" /> = Actual Neutral Axis depth).*</p>
+        </div>
+
+        <hr className="border-[#d8cebb]" />
+
+        {/* Load Resistance & Equivalent Area Concept */}
+        <div className="space-y-4 text-sm leading-relaxed text-[#5a4030]">
+          <h3 className="font-bold text-[#3a2a1a] border-l-4 border-[#7a4820] pl-3 py-1">
+            Load Resistance &amp; Equivalent Area Concept
+          </h3>
+          <p className="text-xs">
+            Using the relationship <InlineMath math="\sigma_s = m \cdot \sigma_c" />, the total axial load resistance (<InlineMath math="P" />) of a combined section is given by:
+          </p>
+          <div className="bg-white/60 p-4 rounded-xl border border-[#cdc0aa] space-y-2">
+            <BlockMath math="P = P_c + P_s" />
+            <BlockMath math="P = \sigma_c A_c + \sigma_s A_s" />
+            <BlockMath math="P = \sigma_c A_c + (m \sigma_c) A_s" />
+            <BlockMath math="P = \sigma_c (A_c + m A_s)" />
+          </div>
+          <p className="text-xs">
+            Thus, the compressive stress in concrete is calculated using the equivalent concrete area (<InlineMath math="A_{\text{equivalent}}" />):
+          </p>
+          <div className="p-4 bg-[#3a2a1a] text-[#f5f0e8] rounded-xl shadow-md">
+            <BlockMath math="\sigma_c = \frac{P}{A_c + m A_s} = \frac{P}{A_{\text{equivalent}}}" />
+          </div>
+        </div>
+
+        <hr className="border-[#d8cebb]" />
+
+        {/* Singly Reinforced Section Analysis */}
+        <div className="space-y-4 text-sm leading-relaxed text-[#5a4030]">
+          <h3 className="font-bold text-[#3a2a1a] border-l-4 border-[#7a4820] pl-3 py-1">
+            Singly Reinforced Section Analysis
+          </h3>
+          
+          <div className="bg-white p-6 rounded-xl border border-[#cdc0aa] shadow-sm flex flex-col items-center gap-4">
+            <div className="text-center space-y-1">
+              <h5 className="font-bold text-sm text-[#3a2a1a]">Singly Reinforced Beam Strain &amp; Stress Profiles</h5>
+              <p className="text-[11px] text-[#7a5a30] italic">W.S.M elastic design distribution of strain, stress, and equivalent concrete stress</p>
+            </div>
+
+            <svg viewBox="0 0 780 270" className="w-full bg-[#FAF8F5] border border-dashed border-[#d8cebb] rounded-lg">
+              <defs>
+                {/* Diagonal hatching pattern for concrete compression zone */}
+                <pattern id="concreteHatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#8a6a50" strokeWidth="0.8" opacity="0.6" />
+                </pattern>
+              </defs>
+
+              {/* Shared Horizontal Guide Lines */}
+              {/* Neutral Axis (N.A.) */}
+              <line x1="30" y1="100" x2="750" y2="100" stroke="#7a5a30" strokeWidth="1" strokeDasharray="3,3" />
+              <text x="25" y="103" fontSize="9" fill="#7a5a30" fontWeight="bold" textAnchor="end">N.A.</text>
+              <text x="755" y="103" fontSize="9" fill="#7a5a30" fontWeight="bold" textAnchor="start">N.A.</text>
+
+              {/* Top fiber guide line */}
+              <line x1="50" y1="40" x2="720" y2="40" stroke="#cbd5e1" strokeWidth="0.5" strokeDasharray="2,2" />
+              {/* Steel level guide line */}
+              <line x1="50" y1="200" x2="720" y2="200" stroke="#cbd5e1" strokeWidth="0.5" strokeDasharray="2,2" />
+
+              {/* ========================================================================= */}
+              {/* 1. SECTION OF A BEAM */}
+              {/* ========================================================================= */}
+              <g transform="translate(10, 0)">
+                {/* Beam Outline */}
+                <rect x="70" y="40" width="80" height="180" fill="#F3ECE0" stroke="#5a4030" strokeWidth="2" rx="1" />
+                
+                {/* Compression Zone Hatching (from Y=40 to Y=100) */}
+                <rect x="70" y="40" width="80" height="60" fill="url(#concreteHatch)" />
+                <line x1="70" y1="100" x2="150" y2="100" stroke="#5a4030" strokeWidth="1.5" strokeDasharray="2,2" />
+
+                {/* Tension Reinforcement (3 bars) */}
+                <circle cx="90" cy="200" r="5" fill="#1e293b" stroke="#ffffff" strokeWidth="1" />
+                <circle cx="110" cy="200" r="5" fill="#1e293b" stroke="#ffffff" strokeWidth="1" />
+                <circle cx="130" cy="200" r="5" fill="#1e293b" stroke="#ffffff" strokeWidth="1" />
+
+                {/* Dimension b (Width) */}
+                <line x1="70" y1="25" x2="150" y2="25" stroke="#7a5a30" strokeWidth="1" />
+                <line x1="70" y1="21" x2="70" y2="29" stroke="#7a5a30" strokeWidth="1.2" />
+                <line x1="150" y1="21" x2="150" y2="29" stroke="#7a5a30" strokeWidth="1.2" />
+                <text x="110" y="18" fontSize="10" fill="#7a5a30" fontWeight="bold" textAnchor="middle">b</text>
+
+                {/* Dimension d (Effective Depth) */}
+                <line x1="50" y1="40" x2="50" y2="200" stroke="#7a5a30" strokeWidth="1" />
+                <line x1="46" y1="40" x2="54" y2="40" stroke="#7a5a30" strokeWidth="1.2" />
+                <line x1="46" y1="200" x2="54" y2="200" stroke="#7a5a30" strokeWidth="1.2" />
+                <text x="42" y="125" fontSize="10" fill="#7a5a30" fontWeight="bold" textAnchor="end">d</text>
+
+                {/* Diagram Label */}
+                <text x="110" y="245" fontSize="11" fill="#3a2a1a" fontWeight="bold" textAnchor="middle">SECTION OF A BEAM</text>
+              </g>
+
+              {/* ========================================================================= */}
+              {/* 2. STRAIN DIAGRAM */}
+              {/* ========================================================================= */}
+              <g transform="translate(10, 0)">
+                {/* Vertical Reference Axis */}
+                <line x1="280" y1="40" x2="280" y2="200" stroke="#94a3b8" strokeWidth="1" />
+
+                {/* Strain Profile Line */}
+                <line x1="310" y1="40" x2="235" y2="200" stroke="#0284c7" strokeWidth="2" />
+
+                {/* Triangles fills */}
+                <polygon points="280,40 310,40 280,100" fill="#e0f2fe" opacity="0.4" />
+                <polygon points="280,100 235,200 280,200" fill="#e0f2fe" opacity="0.4" />
+
+                {/* Strain labels */}
+                {/* Top strain ε_c */}
+                <line x1="280" y1="25" x2="310" y2="25" stroke="#0284c7" strokeWidth="1" />
+                <line x1="280" y1="21" x2="280" y2="29" stroke="#0284c7" strokeWidth="1" />
+                <line x1="310" y1="21" x2="310" y2="29" stroke="#0284c7" strokeWidth="1" />
+                <text x="295" y="18" fontSize="10" fill="#0284c7" fontWeight="bold" textAnchor="middle">ε_c</text>
+
+                {/* Bottom strain ε_t */}
+                <line x1="235" y1="215" x2="280" y2="215" stroke="#0284c7" strokeWidth="1" />
+                <line x1="235" y1="211" x2="235" y2="219" stroke="#0284c7" strokeWidth="1" />
+                <line x1="280" y1="211" x2="280" y2="219" stroke="#0284c7" strokeWidth="1" />
+                <text x="257" y="228" fontSize="10" fill="#0284c7" fontWeight="bold" textAnchor="middle">ε_t</text>
+
+                {/* Diagram Label */}
+                <text x="280" y="245" fontSize="11" fill="#3a2a1a" fontWeight="bold" textAnchor="middle">STRAIN DIAGRAM</text>
+              </g>
+
+              {/* ========================================================================= */}
+              {/* 3. STRESS DIAGRAM */}
+              {/* ========================================================================= */}
+              <g transform="translate(10, 0)">
+                {/* Vertical Reference Axis */}
+                <line x1="450" y1="40" x2="450" y2="200" stroke="#94a3b8" strokeWidth="1" />
+
+                {/* Compression Triangle */}
+                <polygon points="450,40 490,40 450,100" fill="#fee2e2" opacity="0.5" />
+                <line x1="450" y1="100" x2="490" y2="40" stroke="#dc2626" strokeWidth="2" />
+                <line x1="450" y1="40" x2="490" y2="40" stroke="#dc2626" strokeWidth="1.5" />
+
+                {/* Tension Steel Stress Bar */}
+                <rect x="410" y="197" width="40" height="6" fill="#dc2626" opacity="0.8" rx="1" />
+                <line x1="410" y1="200" x2="450" y2="200" stroke="#dc2626" strokeWidth="2" />
+
+                {/* Labels */}
+                {/* σ_cbc label */}
+                <line x1="450" y1="25" x2="490" y2="25" stroke="#dc2626" strokeWidth="1" />
+                <line x1="450" y1="21" x2="450" y2="29" stroke="#dc2626" strokeWidth="1" />
+                <line x1="490" y1="21" x2="490" y2="29" stroke="#dc2626" strokeWidth="1" />
+                <text x="470" y="18" fontSize="10" fill="#dc2626" fontWeight="bold" textAnchor="middle">σ_cbc</text>
+
+                {/* σ_st label */}
+                <line x1="410" y1="215" x2="450" y2="215" stroke="#dc2626" strokeWidth="1" />
+                <line x1="410" y1="211" x2="410" y2="219" stroke="#dc2626" strokeWidth="1" />
+                <line x1="450" y1="211" x2="450" y2="219" stroke="#dc2626" strokeWidth="1" />
+                <text x="430" y="228" fontSize="10" fill="#dc2626" fontWeight="bold" textAnchor="middle">σ_st</text>
+
+                {/* Diagram Label */}
+                <text x="450" y="245" fontSize="11" fill="#3a2a1a" fontWeight="bold" textAnchor="middle">STRESS DIAGRAM</text>
+              </g>
+
+              {/* ========================================================================= */}
+              {/* 4. EQUIVALENT STRESS DIAGRAM */}
+              {/* ========================================================================= */}
+              <g transform="translate(10, 0)">
+                {/* Vertical Reference Axis */}
+                <line x1="620" y1="40" x2="620" y2="200" stroke="#94a3b8" strokeWidth="1" />
+
+                {/* Compression side */}
+                <polygon points="620,40 660,40 620,100" fill="#fef3c7" opacity="0.5" />
+                <line x1="620" y1="100" x2="660" y2="40" stroke="#d97706" strokeWidth="2" />
+                <line x1="620" y1="40" x2="660" y2="40" stroke="#d97706" strokeWidth="1.5" />
+
+                {/* Tension side (Transformed) */}
+                <polygon points="620,100 560,200 620,200" fill="#fef3c7" opacity="0.5" />
+                <line x1="620" y1="100" x2="560" y2="200" stroke="#d97706" strokeWidth="2" />
+                <line x1="560" y1="200" x2="620" y2="200" stroke="#d97706" strokeWidth="1.5" />
+
+                {/* Labels */}
+                {/* σ_cbc label */}
+                <line x1="620" y1="25" x2="660" y2="25" stroke="#d97706" strokeWidth="1" />
+                <line x1="620" y1="21" x2="620" y2="29" stroke="#d97706" strokeWidth="1" />
+                <line x1="660" y1="21" x2="660" y2="29" stroke="#d97706" strokeWidth="1" />
+                <text x="640" y="18" fontSize="10" fill="#d97706" fontWeight="bold" textAnchor="middle">σ_cbc</text>
+
+                {/* σ_st / m label */}
+                <line x1="560" y1="215" x2="620" y2="215" stroke="#d97706" strokeWidth="1" />
+                <line x1="560" y1="211" x2="560" y2="219" stroke="#d97706" strokeWidth="1" />
+                <line x1="620" y1="211" x2="620" y2="219" stroke="#d97706" strokeWidth="1" />
+                <text x="590" y="228" fontSize="10" fill="#d97706" fontWeight="bold" textAnchor="middle">σ_st/m</text>
+
+                {/* Dimensions (x and d-x) */}
+                {/* depth x */}
+                <line x1="685" y1="40" x2="685" y2="100" stroke="#7a5a30" strokeWidth="1" />
+                <line x1="681" y1="40" x2="689" y2="40" stroke="#7a5a30" strokeWidth="1" />
+                <line x1="681" y1="100" x2="689" y2="100" stroke="#7a5a30" strokeWidth="1" />
+                <text x="695" y="74" fontSize="10" fill="#7a5a30" fontWeight="bold" textAnchor="start">x</text>
+
+                {/* depth d-x */}
+                <line x1="685" y1="100" x2="685" y2="200" stroke="#7a5a30" strokeWidth="1" />
+                <line x1="681" y1="200" x2="689" y2="200" stroke="#7a5a30" strokeWidth="1" />
+                <text x="695" y="154" fontSize="10" fill="#7a5a30" fontWeight="bold" textAnchor="start">d - x</text>
+
+                {/* Diagram Label */}
+                <text x="590" y="245" fontSize="11" fill="#3a2a1a" fontWeight="bold" textAnchor="middle">EQUIVALENT STRESS DIAGRAM</text>
+              </g>
+            </svg>
+            <p className="text-xs text-[#7a5a30] italic font-medium">
+              Fig 2.2: Linearity of strain and resulting elastic stress profiles across beam depth.
+            </p>
+          </div>
+        </div>
+
+        <hr className="border-[#d8cebb]" />
+
+        {/* Locating the Neutral Axis (NA) */}
+        <div className="space-y-6 text-sm leading-relaxed text-[#5a4030]">
+          <h3 className="font-bold text-[#3a2a1a] border-l-4 border-[#7a4820] pl-3 py-1">
+            Locating the Neutral Axis (<InlineMath math="NA" />)
+          </h3>
+          <p className="text-xs">
+            There are two primary cases encountered when analyzing a beam section:
+          </p>
+
+          <div className="p-4 bg-white/60 border border-[#cdc0aa] rounded-xl space-y-3">
+            <h4 className="font-bold text-xs text-[#3a2a1a]">Case 1: When Material Grades (Concrete &amp; Steel) are Known</h4>
+            <p className="text-xs">
+              When the allowable stresses <InlineMath math="\sigma_c" /> and <InlineMath math="\sigma_s" /> are known, we locate the <strong>Critical Neutral Axis (<InlineMath math="x_c" />)</strong>. By using similar triangles from the stress block diagram:
+            </p>
+            <div className="p-2.5 bg-amber-50/50 rounded-lg border border-amber-100">
+              <BlockMath math="\frac{\sigma_c}{x} = \frac{\sigma_s / m}{d - x} \implies \frac{m \cdot \sigma_c}{\sigma_s} = \frac{x}{d - x}" />
+            </div>
+            <p className="text-xs">
+              Setting the materials to their maximum allowable design limits (<InlineMath math="\sigma_c \rightarrow \sigma_{cbc}" /> and <InlineMath math="\sigma_s \rightarrow \sigma_{st}" />):
+            </p>
+            <div className="p-2 bg-neutral-50 rounded font-mono text-xs text-center">
+              Let <InlineMath math="x_c = k \cdot d" />
+            </div>
+            <p className="text-xs">
+              Substituting this into the linear relationship gives the parameter equation for the critical neutral axis depth factor (<InlineMath math="k" />):
+            </p>
+            <div className="p-2.5 bg-[#3a2a1a] text-[#f5f0e8] rounded-xl shadow-md">
+              <BlockMath math="k = \frac{m \cdot \sigma_{cbc}}{m \cdot \sigma_{cbc} + \sigma_{st}}" />
+            </div>
+            <p className="text-[11px] text-[#7a5a30] italic">Where <InlineMath math="m = \frac{280}{3\sigma_{cbc}}" />.</p>
+          </div>
+
+          <div className="p-4 bg-white/60 border border-[#cdc0aa] rounded-xl space-y-3">
+            <h4 className="font-bold text-xs text-[#3a2a1a]">Case 2: When Beam Dimensions (<InlineMath math="b, d" />) and Steel Area (<InlineMath math="A_s" />) are Known</h4>
+            <p className="text-xs">
+              To find the <strong>Actual Neutral Axis (<InlineMath math="x" />)</strong>, we equate the moment of areas of the compression zone and the transformed tension zone about the neutral axis.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div className="p-3 bg-amber-50/30 rounded-lg border border-[#cdc0aa]">
+                <p className="font-bold mb-1">Moment of Compression Zone Area:</p>
+                <BlockMath math="\text{Area} \times \text{Centroid Distance} = (b \times x) \times \frac{x}{2} = \frac{b \cdot x^2}{2}" />
+              </div>
+              <div className="p-3 bg-amber-50/30 rounded-lg border border-[#cdc0aa]">
+                <p className="font-bold mb-1">Moment of Transformed Tension Zone Area:</p>
+                <BlockMath math="\text{Transformed Area} \times \text{Centroid Distance} = (m \cdot A_s) \times (d - x)" />
+              </div>
+            </div>
+            <p className="text-xs">
+              Equating the two expressions (<InlineMath math="M_C = M_T" />):
+            </p>
+            <div className="p-2.5 bg-amber-50/50 rounded-lg border border-amber-100">
+              <BlockMath math="\frac{b \cdot x^2}{2} = m \cdot A_s \cdot (d - x)" />
+            </div>
+            <p className="text-xs">
+              Rearranging this into a standard quadratic equation form to solve for the actual neutral axis <InlineMath math="x" />:
+            </p>
+            <div className="p-2.5 bg-[#3a2a1a] text-[#f5f0e8] rounded-xl shadow-md">
+              <BlockMath math="\frac{b}{2}x^2 + m \cdot A_s \cdot x - m \cdot A_s \cdot d = 0" />
+            </div>
+          </div>
+        </div>
+
+        <hr className="border-[#d8cebb]" />
+
+        {/* Moment of Resistance (MOR) Derivation */}
+        <div className="space-y-4 text-sm leading-relaxed text-[#5a4030]">
+          <h3 className="font-bold text-[#3a2a1a] border-l-4 border-[#7a4820] pl-3 py-1">
+            Moment of Resistance (<InlineMath math="\text{MOR}" />) Derivation
+          </h3>
+          <p className="text-xs">
+            The basic flexure relationship from the mechanics of materials states:
+          </p>
+          <div className="p-2.5 bg-white/60 border border-[#cdc0aa] rounded-lg">
+            <BlockMath math="\frac{M_R}{I} = \frac{\sigma}{y} = \frac{E}{R}" />
+          </div>
+          <p className="text-xs">
+            For a perfectly balanced section, the Moment of Resistance (<InlineMath math="\text{MOR}" />) can be computed from either the compression or tension side using the lever arm <InlineMath math="z = d - \frac{x_c}{3}" />:
+          </p>
+          <div className="p-3 bg-white/60 border border-[#cdc0aa] rounded-xl space-y-2 text-xs">
+            <BlockMath math="\text{MOR} = C \cdot z = \left(\frac{1}{2} \cdot \sigma_{cbc} \cdot x_c \cdot b\right) \cdot \left(d - \frac{x_c}{3}\right)" />
+            <p className="text-xs mt-2">Since <InlineMath math="x_c = k \cdot d" />:</p>
+            <BlockMath math="\text{MOR} = \frac{1}{2} \cdot \sigma_{cbc} \cdot (k \cdot d) \cdot b \cdot \left(d - \frac{k \cdot d}{3}\right)" />
+            <BlockMath math="\text{MOR} = \frac{1}{2} \cdot \sigma_{cbc} \cdot k \cdot \left(1 - \frac{k}{3}\right) \cdot b \cdot d^2" />
+            <p className="text-xs mt-2">By defining the lever arm factor <InlineMath math="j = 1 - \frac{k}{3}" />:</p>
+            <BlockMath math="\text{MOR} = \left(\frac{1}{2} \cdot \sigma_{cbc} \cdot k \cdot j\right) \cdot b \cdot d^2" />
+            <p className="text-xs mt-2">Substituting the comprehensive structural constant <InlineMath math="R = \frac{1}{2} \cdot \sigma_{cbc} \cdot k \cdot j" />:</p>
+            <BlockMath math="\text{MOR} = R \cdot b \cdot d^2" />
+          </div>
+        </div>
+
+        <hr className="border-[#d8cebb]" />
+
+        {/* Step-by-Step Calculation Workflow */}
+        <div className="space-y-4 text-sm leading-relaxed text-[#5a4030]">
+          <h3 className="font-bold text-[#3a2a1a] border-l-4 border-[#7a4820] pl-3 py-1">
+            Step-by-Step Calculation Workflow
+          </h3>
+          <p className="text-xs">
+            To determine the structural capacity or moment of resistance of any given singly reinforced beam section, apply these five sequential steps:
+          </p>
+
+          <div className="space-y-3">
+            <div className="p-3.5 bg-white/60 border border-[#cdc0aa] rounded-xl text-xs space-y-1.5">
+              <p className="font-bold text-[#3a2a1a]">1. Find Permissible Stresses:</p>
+              <p>Look up the allowed stress thresholds from the IS 456 standard code references.</p>
+              <ul className="list-disc list-inside pl-2 space-y-1 text-neutral-600">
+                <li><InlineMath math="\sigma_{cbc}" /> (Bending compression in concrete) &rarr; <strong>Table 21 [Annex B]</strong></li>
+                <li><InlineMath math="\sigma_{st}" /> (Tensile stress in steel reinforcement) &rarr; <strong>Table 22</strong></li>
+              </ul>
+            </div>
+
+            <div className="p-3.5 bg-white/60 border border-[#cdc0aa] rounded-xl text-xs space-y-1.5">
+              <p className="font-bold text-[#3a2a1a]">2. Calculate Modular Ratio (<InlineMath math="m" />):</p>
+              <BlockMath math="m = \frac{280}{3\sigma_{cbc}}" />
+            </div>
+
+            <div className="p-3.5 bg-white/60 border border-[#cdc0aa] rounded-xl text-xs space-y-1.5">
+              <p className="font-bold text-[#3a2a1a]">3. Determine Critical Neutral Axis (<InlineMath math="x_c" />):</p>
+              <p>Use the similarity method setup:</p>
+              <BlockMath math="\frac{\sigma_{cbc}}{x_c} = \frac{\sigma_{st} / m}{d - x_c}" />
+            </div>
+
+            <div className="p-3.5 bg-[#fcf8f2] border border-[#cdc0aa] rounded-xl text-xs space-y-1.5">
+              <p className="font-bold text-[#3a2a1a]">4. Determine Actual Neutral Axis (<InlineMath math="x" />):</p>
+              <p>Solve the quadratic equilibrium equation:</p>
+              <BlockMath math="\frac{b \cdot x^2}{2} = m \cdot A_{st} \cdot (d - x)" />
+            </div>
+
+            <div className="p-3.5 bg-white/60 border border-[#cdc0aa] rounded-xl text-xs space-y-1.5">
+              <p className="font-bold text-[#3a2a1a]">5. Compare and Evaluate <InlineMath math="\text{MOR}" />:</p>
+              <p>Compare the values of <InlineMath math="x" /> and <InlineMath math="x_c" /> to identify the section behavior:</p>
+              <ul className="list-disc list-inside pl-2 space-y-1.5">
+                <li><strong>If <InlineMath math="x = x_c" /> (Balanced Section):</strong> Use either compression or tension formulas.</li>
+                <li><strong>If <InlineMath math="x < x_c" /> (Under-reinforced Section):</strong> Steel governs. <BlockMath math="\text{MOR} = A_{st} \cdot \sigma_{st} \cdot \left(d - \frac{x}{3}\right)" /></li>
+                <li><strong>If <InlineMath math="x > x_c" /> (Over-reinforced Section):</strong> Concrete governs. <BlockMath math="\text{MOR} = \frac{1}{2} \cdot b \cdot x \cdot \sigma_{cbc} \cdot \left(d - \frac{x}{3}\right)" /></li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
