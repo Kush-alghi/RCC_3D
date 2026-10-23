@@ -1,9 +1,23 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { InlineMath, BlockMath } from 'react-katex';
-import { Hash, Activity, Minimize2, Calculator, BookOpen, Layers, ShieldCheck, CheckCircle } from 'lucide-react';
+import { 
+  Hash, 
+  Activity, 
+  Minimize2, 
+  CheckCircle, 
+  Layers, 
+  ShieldCheck, 
+  Ruler, 
+  AlertTriangle, 
+  BookOpen, 
+  Scale, 
+  Cpu 
+} from 'lucide-react';
 
-type TabType = 'cracks' | 'sections' | 'stress' | 'lsm' | 'procedures' | 'shear' | 'service' | 'formulas';
+import FlangedBeamSection from './FlangedBeamSection';
+
+type TabType = 'cracks' | 'sections' | 'stress' | 'doubly' | 'flanged';
 
 const BeamDesignStudy = () => {
   const [activeTab, setActiveTab] = useState<TabType>('cracks');
@@ -42,262 +56,6 @@ const BeamDesignStudy = () => {
       <text x="532" y="194" fontSize="8" fill="#c82020">T</text>
       <line x1="540" y1="68" x2="540" y2="190" stroke="#6a4020" strokeWidth="0.9" strokeDasharray="3,2" markerStart="url(#a2)" markerEnd="url(#a1)"/>
       <text x="545" y="132" fontSize="7.5" fill="#6a4020">z</text>
-    </svg>
-  );
-
-  const TBeamAnalysisVisual = ({ caseType }: { caseType: 'A' | 'B' }) => (
-    <svg viewBox="0 0 400 180" className="w-full bg-white rounded-lg border border-blue-100 p-2 my-2">
-      <defs>
-        <marker id="arrow-blue" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2870c8"/></marker>
-      </defs>
-      {/* Section */}
-      <g transform="translate(10, 20)">
-        <path d="M 0,0 H 100 V 20 H 70 V 100 H 30 V 20 H 0 Z" fill="#e0dcd0" stroke="#3a2a1a" strokeWidth="1"/>
-        <line x1="30" y1="100" x2="70" y2="100" stroke="#3a2a1a" strokeWidth="1" />
-        {/* Reinforcement */}
-        <circle cx="40" cy="90" r="2.5" fill="#cc2828" />
-        <circle cx="50" cy="90" r="2.5" fill="#cc2828" />
-        <circle cx="60" cy="90" r="2.5" fill="#cc2828" />
-        {/* Neutral Axis */}
-        <line x1="-5" y1={caseType === 'A' ? 12 : 35} x2="105" y2={caseType === 'A' ? 12 : 35} stroke="#28a040" strokeWidth="1" strokeDasharray="3,2" />
-        <text x="110" y={caseType === 'A' ? 15 : 38} fontSize="7" fill="#28a040">N.A.</text>
-        {/* Labels */}
-        <text x="50" y="-5" textAnchor="middle" fontSize="7" fill="#3a2a1a">bf</text>
-        <text x="-8" y="10" textAnchor="end" fontSize="7" fill="#3a2a1a" transform="rotate(-90, -8, 10)">Df</text>
-      </g>
-
-      {/* Strain Diagram */}
-      <g transform="translate(150, 20)">
-        <line x1="30" y1="0" x2="30" y2="100" stroke="#9a9080" strokeWidth="0.8" />
-        <line x1="0" y1="0" x2="60" y2="0" stroke="#2870c8" strokeWidth="1" />
-        <line x1="60" y1="0" x2="0" y2="90" stroke="#2870c8" strokeWidth="1" />
-        <text x="62" y="5" fontSize="6" fill="#2870c8">0.0035</text>
-        <text x="-5" y="95" fontSize="6" fill="#2870c8">εst</text>
-      </g>
-
-      {/* Stress Diagram */}
-      <g transform="translate(260, 20)">
-        <line x1="30" y1="0" x2="30" y2="100" stroke="#9a9080" strokeWidth="0.8" />
-        {/* Stress block */}
-        <path d={`M 30,0 H 60 V ${caseType === 'A' ? 5 : 15} Q 60,${caseType === 'A' ? 10 : 25} 30,${caseType === 'A' ? 12 : 35} Z`} 
-              fill="#2870c8" fillOpacity="0.2" stroke="#2870c8" strokeWidth="1" />
-        {/* Forces */}
-        <line x1="65" y1={caseType === 'A' ? 6 : 18} x2="100" y2={caseType === 'A' ? 6 : 18} stroke="#2870c8" strokeWidth="1.2" markerEnd="url(#arrow-blue)" />
-        <text x="105" y={caseType === 'A' ? 9 : 21} fontSize="7" fill="#2870c8">C</text>
-        
-        <line x1="30" y1="90" x2="100" y2="90" stroke="#c82020" strokeWidth="1.2" markerEnd="url(#arrow-blue)" />
-        <text x="105" y="93" fontSize="7" fill="#c82020">T</text>
-        
-        <text x="50" y="-5" textAnchor="middle" fontSize="6" fill="#2870c8">0.447fck</text>
-      </g>
-      
-      <text x="200" y="160" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#3a2a1a">
-        {caseType === 'A' ? "Stress Analysis: xu ≤ Df (Rectangular Behavior)" : "Stress Analysis: xu > Df (T-Shaped Compression)"}
-      </text>
-    </svg>
-  );
-
-  const EffectiveWidthVisual = () => (
-    <svg viewBox="0 0 400 120" className="w-full bg-white rounded-lg border border-blue-50 p-2 my-2">
-      <path d="M 10,20 H 50 V 60 H 80 V 20 H 120 V 60 H 150 V 20 H 190 V 60 H 220 V 20 H 260 V 60 H 290 V 20 H 330 V 60 H 360 V 20 H 390" 
-            fill="none" stroke="#3a2a1a" strokeWidth="1.2" />
-      <rect x="0" y="20" width="400" height="12" fill="#c0d8e8" fillOpacity="0.2" stroke="#4a5a6a" strokeWidth="0.5" strokeDasharray="2,2" />
-      
-      {/* bf dimension */}
-      <line x1="80" y1="10" x2="190" y2="10" stroke="#2870c8" strokeWidth="1" markerStart="url(#a2)" markerEnd="url(#a1)" />
-      <text x="135" y="8" textAnchor="middle" fontSize="8" fill="#2870c8" fontWeight="bold">bf (Effective Width)</text>
-      
-      {/* span labels */}
-      <line x1="50" y1="80" x2="120" y2="80" stroke="#9a7a58" strokeWidth="0.8" markerStart="url(#a2)" markerEnd="url(#a1)" />
-      <text x="85" y="90" textAnchor="middle" fontSize="7" fill="#9a7a58">L1</text>
-      
-      <line x1="150" y1="80" x2="220" y2="80" stroke="#9a7a58" strokeWidth="0.8" markerStart="url(#a2)" markerEnd="url(#a1)" />
-      <text x="185" y="90" textAnchor="middle" fontSize="7" fill="#9a7a58">L2</text>
-      
-      <text x="200" y="110" textAnchor="middle" fontSize="9" fill="#3a2a1a" fontStyle="italic">Context: Multiple Beams in a Slab System (Fig 8.3 approximation)</text>
-    </svg>
-  );
-
-  const ShearStirrupVisual = () => (
-    <svg viewBox="0 0 400 120" className="w-full bg-white rounded-lg border border-red-50 p-2 my-2 shadow-sm">
-      <defs>
-        <marker id="arrow-red" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#c82020"/></marker>
-      </defs>
-      {/* Beam Elevation */}
-      <rect x="10" y="30" width="380" height="50" fill="#f8f4f0" stroke="#3a2a1a" strokeWidth="1" />
-      {/* Supports */}
-      <path d="M 10,80 L 0,100 L 20,100 Z" fill="#b0a090" />
-      <path d="M 390,80 L 380,100 L 400,100 Z" fill="#b0a090" />
-      
-      {/* Diagonal Cracks */}
-      <line x1="40" y1="75" x2="70" y2="35" stroke="#c82020" strokeWidth="1.5" strokeDasharray="3,2" />
-      <line x1="360" y1="75" x2="330" y2="35" stroke="#c82020" strokeWidth="1.5" strokeDasharray="3,2" />
-      
-      {/* Stirrups - Spacing Logic */}
-      <g stroke="#1a6a3a" strokeWidth="1.2">
-        {/* Left dense */}
-        <line x1="25" y1="35" x2="25" y2="75" />
-        <line x1="45" y1="35" x2="45" y2="75" />
-        <line x1="65" y1="35" x2="65" y2="75" />
-        {/* Mid sparse */}
-        <line x1="120" y1="35" x2="120" y2="75" />
-        <line x1="200" y1="35" x2="200" y2="75" />
-        <line x1="280" y1="35" x2="280" y2="75" />
-        {/* Right dense */}
-        <line x1="335" y1="35" x2="335" y2="75" />
-        <line x1="355" y1="35" x2="355" y2="75" />
-        <line x1="375" y1="35" x2="375" y2="75" />
-      </g>
-      
-      <text x="45" y="95" textAnchor="middle" fontSize="6.5" fill="#1a6a3a" fontWeight="bold">s1 (Close)</text>
-      <text x="200" y="95" textAnchor="middle" fontSize="6.5" fill="#1a6a3a" fontWeight="bold">s2 (Max: 0.75d)</text>
-      <text x="355" y="95" textAnchor="middle" fontSize="6.5" fill="#1a6a3a" fontWeight="bold">s1 (Close)</text>
-      
-      <text x="200" y="20" textAnchor="middle" fontSize="8" fill="#3a2a1a" fontWeight="bold">Vertical Stirrup Distribution (IS 456 Cl. 40.4)</text>
-    </svg>
-  );
-
-  const TorsionDetailVisual = () => (
-    <svg viewBox="0 0 400 160" className="w-full bg-white rounded-lg border border-purple-100 p-2 my-2 shadow-sm">
-      {/* Closed Hoop Section */}
-      <g transform="translate(40, 30)">
-        <rect x="0" y="0" width="80" height="100" fill="#f8f4f0" stroke="#3a2a1a" strokeWidth="1" />
-        {/* Closed Hoop */}
-        <rect x="8" y="8" width="64" height="84" fill="none" stroke="purple" strokeWidth="2" strokeDasharray="2,1" />
-        {/* Anchor Bars */}
-        <circle cx="12" cy="12" r="3" fill="#cc2828" />
-        <circle cx="68" cy="12" r="3" fill="#cc2828" />
-        <circle cx="12" cy="88" r="3" fill="#cc2828" />
-        <circle cx="68" cy="88" r="3" fill="#cc2828" />
-        {/* Side Face Bars */}
-        <circle cx="10" cy="50" r="2.5" fill="#2870c8" />
-        <circle cx="70" cy="50" r="2.5" fill="#2870c8" />
-        
-        <text x="40" y="115" textAnchor="middle" fontSize="7" fill="#3a2a1a">Fully Closed Hoops</text>
-      </g>
-      
-      {/* Torsion Flow */}
-      <g transform="translate(180, 50)">
-        <rect x="0" y="0" width="100" height="60" fill="none" stroke="#9a9080" strokeWidth="0.5" strokeDasharray="2,2" />
-        <path d="M 20,10 Q 50,0 80,10 Q 100,30 80,50 Q 50,60 20,50 Q 0,30 20,10" fill="none" stroke="purple" strokeWidth="1" />
-        <path d="M 80,10 L 85,5 M 80,10 L 75,10" fill="none" stroke="purple" strokeWidth="1" />
-        <text x="50" y="35" textAnchor="middle" fontSize="8" fill="purple" fontWeight="bold">Torsional Shear Flow</text>
-      </g>
-      
-      {/* 135 Degree Hook Detail */}
-      <g transform="translate(320, 40)">
-        <line x1="0" y1="40" x2="0" y2="0" stroke="purple" strokeWidth="1.5" />
-        <line x1="0" y1="0" x2="20" y2="20" stroke="purple" strokeWidth="1.5" />
-        <text x="10" y="-5" textAnchor="middle" fontSize="6.5" fill="purple" fontWeight="bold">135° Hook</text>
-      </g>
-
-      <text x="200" y="150" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#3a2a1a">Torsion Reinforcement (IS 456 Cl. 41)</text>
-    </svg>
-  );
-
-  const AnchorageVisual = () => (
-    <svg viewBox="0 0 400 120" className="w-full bg-white rounded-lg border border-emerald-50 p-2 my-2 shadow-sm">
-      {/* U-Hook */}
-      <g transform="translate(60, 40)">
-        <line x1="0" y1="20" x2="80" y2="20" stroke="#cc2828" strokeWidth="3" />
-        <path d="M 80,20 A 15,15 0 0 1 80,50 L 40,50" fill="none" stroke="#cc2828" strokeWidth="3" />
-        <text x="40" y="10" textAnchor="middle" fontSize="8" fill="#3a2a1a" fontWeight="bold">Standard U-Hook (180°)</text>
-        <text x="90" y="40" fontSize="7" fill="#15803d" fontWeight="bold">Value: 16φ</text>
-      </g>
-      
-      {/* 90 Bend */}
-      <g transform="translate(240, 40)">
-        <line x1="0" y1="20" x2="80" y2="20" stroke="#cc2828" strokeWidth="3" />
-        <path d="M 80,20 A 15,15 0 0 1 95,35 L 95,60" fill="none" stroke="#cc2828" strokeWidth="3" />
-        <text x="45" y="10" textAnchor="middle" fontSize="8" fill="#3a2a1a" fontWeight="bold">Standard 90° Bend</text>
-        <text x="95" y="15" textAnchor="start" fontSize="7" fill="#15803d" fontWeight="bold">Value: 8φ</text>
-      </g>
-    </svg>
-  );
-
-  const DeflectionVisual = () => (
-    <svg viewBox="0 0 400 140" className="w-full bg-white rounded-lg border border-blue-100 p-2 my-2 shadow-sm">
-      {/* Supports */}
-      <path d="M 40,80 L 30,100 L 50,100 Z" fill="#9a9080" />
-      <path d="M 360,80 L 350,100 L 370,100 Z" fill="#9a9080" />
-      
-      {/* Original Beam */}
-      <line x1="40" y1="80" x2="360" y2="80" stroke="#3a2a1a" strokeWidth="1" strokeDasharray="4,2" opacity="0.3" />
-      
-      {/* Instantaneous Deflection */}
-      <path d="M 40,80 Q 200,100 360,80" fill="none" stroke="#2870c8" strokeWidth="2" />
-      <text x="365" y="85" fontSize="7" fill="#2870c8" fontWeight="bold">Short-term (Instantaneous)</text>
-      
-      {/* Long-term Deflection */}
-      <path d="M 40,80 Q 200,125 360,80" fill="none" stroke="#c84010" strokeWidth="2" strokeDasharray="3,1" />
-      <text x="365" y="125" fontSize="7" fill="#c84010" fontWeight="bold">Long-term (Creep + Shrinkage)</text>
-
-      {/* Delta arrows */}
-      <line x1="200" y1="80" x2="200" y2="100" stroke="#2870c8" strokeWidth="0.8" markerEnd="url(#a1)" />
-      <line x1="190" y1="100" x2="190" y2="125" stroke="#c84010" strokeWidth="0.8" markerEnd="url(#a1)" />
-      <text x="205" y="93" fontSize="6.5" fill="#2870c8">Δ_inst</text>
-      <text x="170" y="115" fontSize="6.5" fill="#c84010">Δ_creep</text>
-      
-      <text x="200" y="20" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#3a2a1a">Visualizing Total Deflection Behavior</text>
-    </svg>
-  );
-
-  const CrackControlVisual = () => (
-    <svg viewBox="0 0 400 120" className="w-full bg-white rounded-lg border border-[#d8cebb] p-2 my-2">
-      {/* Comparison boxes */}
-      <g transform="translate(10, 10)">
-        <rect x="0" y="10" width="180" height="80" fill="#f8f4f0" stroke="#3a2a1a" strokeWidth="0.8" />
-        <line x1="90" y1="90" x2="90" y2="20" stroke="#c82020" strokeWidth="2" />
-        <circle cx="90" cy="82" r="4" fill="#cc2828" />
-        <text x="90" y="102" textAnchor="middle" fontSize="7" fill="#c82020" fontWeight="bold">Few Wide Cracks</text>
-        <text x="90" y="5" textAnchor="middle" fontSize="6" fill="#7a5a30">Insufficient Reinforcement Spacing</text>
-      </g>
-      
-      <g transform="translate(210, 10)">
-        <rect x="0" y="10" width="180" height="80" fill="#f8f4f0" stroke="#3a2a1a" strokeWidth="0.8" />
-        <line x1="30" y1="90" x2="30" y2="60" stroke="#1a6a3a" strokeWidth="0.8" />
-        <line x1="60" y1="90" x2="60" y2="60" stroke="#1a6a3a" strokeWidth="0.8" />
-        <line x1="90" y1="90" x2="90" y2="60" stroke="#1a6a3a" strokeWidth="0.8" />
-        <line x1="120" y1="90" x2="120" y2="60" stroke="#1a6a3a" strokeWidth="0.8" />
-        <line x1="150" y1="90" x2="150" y2="60" stroke="#1a6a3a" strokeWidth="0.8" />
-        <circle cx="30" cy="85" r="3" fill="#cc2828" />
-        <circle cx="60" cy="85" r="3" fill="#cc2828" />
-        <circle cx="90" cy="85" r="3" fill="#cc2828" />
-        <circle cx="120" cy="85" r="3" fill="#cc2828" />
-        <circle cx="150" cy="85" r="3" fill="#cc2828" />
-        <text x="90" y="102" textAnchor="middle" fontSize="7" fill="#1a6a3a" fontWeight="bold">Multiple Fine Cracks</text>
-        <text x="90" y="5" textAnchor="middle" fontSize="6" fill="#7a5a30">Proper Detailing & Bar Spacing</text>
-      </g>
-    </svg>
-  );
-
-  const LapSpliceVisual = () => (
-    <svg viewBox="0 0 400 120" className="w-full bg-white rounded-lg border border-blue-50 p-2 my-2 shadow-sm">
-      {/* Lap Splice */}
-      <g transform="translate(50, 40)">
-        {/* Bar 1 */}
-        <line x1="0" y1="20" x2="200" y2="20" stroke="#cc2828" strokeWidth="2.5" />
-        {/* Bar 2 */}
-        <line x1="100" y1="30" x2="300" y2="30" stroke="#2870c8" strokeWidth="2.5" />
-        
-        {/* Lap Length Dim */}
-        <line x1="100" y1="45" x2="200" y2="45" stroke="#9a9080" strokeWidth="0.8" />
-        <line x1="100" y1="40" x2="100" y2="50" stroke="#9a9080" strokeWidth="0.8" />
-        <line x1="200" y1="40" x2="200" y2="50" stroke="#9a9080" strokeWidth="0.8" />
-        <text x="150" y="55" textAnchor="middle" fontSize="7" fill="#3a2a1a" fontWeight="bold">Lap Length (Ld)</text>
-        
-        {/* Confinement Stirrups */}
-        <g stroke="#1a6a3a" strokeWidth="0.8" strokeDasharray="1,1">
-          <line x1="110" y1="15" x2="110" y2="35" />
-          <line x1="130" y1="15" x2="130" y2="35" />
-          <line x1="150" y1="15" x2="150" y2="35" />
-          <line x1="170" y1="15" x2="170" y2="35" />
-          <line x1="190" y1="15" x2="190" y2="35" />
-        </g>
-        <text x="150" y="10" textAnchor="middle" fontSize="6.5" fill="#166534">Confinement (Pitch ≤ 100mm)</text>
-      </g>
-      
-      <text x="200" y="110" textAnchor="middle" fontSize="8" fill="#3a2a1a" fontStyle="italic">Staggered Splices in Low Stress Zones (IS 456 Cl. 26.2.5.1)</text>
     </svg>
   );
 
@@ -357,11 +115,8 @@ const BeamDesignStudy = () => {
             { id: 'cracks', label: 'Failure Modes', icon: Activity },
             { id: 'sections', label: 'Types/Criteria', icon: Minimize2 },
             { id: 'stress', label: 'Design Methods', icon: Hash },
-            { id: 'lsm', label: 'Limit States', icon: BookOpen },
-            { id: 'procedures', label: 'Procedures', icon: Layers },
-            { id: 'shear', label: 'Shear & Bond', icon: ShieldCheck },
-            { id: 'service', label: 'Serviceability', icon: Activity },
-            { id: 'formulas', label: 'Equations', icon: Calculator },
+            { id: 'doubly', label: 'Doubly Reinforced', icon: Layers },
+            { id: 'flanged', label: 'Flanged Sections', icon: Ruler },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -532,676 +287,662 @@ const BeamDesignStudy = () => {
             </motion.div>
           )}
 
-          {activeTab === 'lsm' && (
+          {activeTab === 'doubly' && (
             <motion.div
-              key="lsm"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
+              key="doubly"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
               className="space-y-6 pb-8"
             >
-              <div className="flex justify-between items-start">
+              {/* Header Banner */}
+              <div className="bg-gradient-to-r from-[#2c1d11] to-[#4a321e] text-white p-5 rounded-2xl shadow-md border border-[#3a2a1a] flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div>
-                  <h3 className="text-sm font-bold text-[#3a2a1a]">Limit State Method (LSM) — Chapter 3</h3>
-                  <p className="text-[10px] text-[#9a7a58]">Safety and Serviceability paradigm per IS 456.</p>
-                </div>
-                <BookOpen className="w-5 h-5 text-[#3a2a1a] opacity-20" />
-              </div>
-
-              {/* 3.1 & 3.2: Safety and Partial Factors */}
-              <div className="space-y-4">
-                <div className="p-4 bg-white border border-[#cdc0aa] rounded-xl shadow-sm">
-                  <h4 className="text-[10px] font-bold mb-3 uppercase text-[#7a4820] flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-amber-600" />
-                    3.1 & 3.2 Philosophy & Factors
-                  </h4>
-                  <div className="grid grid-cols-2 gap-3 mb-4">
-                    <div className="p-3 bg-red-50 rounded-xl border border-red-100 flex flex-col items-center text-center">
-                      <Layers className="w-4 h-4 text-red-600 mb-2" />
-                      <p className="text-[10px] font-bold text-red-900 mb-1 leading-tight">Collapse Limits</p>
-                      <p className="text-[8.5px] text-red-800 opacity-80 leading-tight">Strength, Overturning, Sliding, Buckling.</p>
-                    </div>
-                    <div className="p-3 bg-blue-50 rounded-xl border border-blue-100 flex flex-col items-center text-center">
-                      <Activity className="w-4 h-4 text-blue-600 mb-2" />
-                      <p className="text-[10px] font-bold text-blue-900 mb-1 leading-tight">Service Limits</p>
-                      <p className="text-[8.5px] text-blue-800 opacity-80 leading-tight">Deflection, Cracking, Vibration, Leakage.</p>
-                    </div>
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <span className="px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                      IS 456:2000 Cl. 38.1 & Annex G-1.2
+                    </span>
+                    <span className="px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-500/40">
+                      SP:16 Table F
+                    </span>
                   </div>
-                  
-                  <div className="grid grid-cols-2 gap-3 bg-[#f5f0e8] p-3 rounded-xl border border-[#cdc0aa]">
-                    <div className="space-y-1.5">
-                      <p className="text-[9px] font-bold text-[#7a4820] uppercase border-b border-[#cdc0aa] pb-1">Safety: Materials (γm)</p>
-                      <div className="flex justify-between text-[10px]"><span>Concrete:</span><span className="font-bold">1.50</span></div>
-                      <div className="flex justify-between text-[10px]"><span>Steel:</span><span className="font-bold">1.15</span></div>
-                    </div>
-                    <div className="space-y-1.5">
-                      <p className="text-[9px] font-bold text-[#7a4820] uppercase border-b border-[#cdc0aa] pb-1">Safety: Loads (γf)</p>
-                      <div className="flex justify-between text-[10px]"><span>DL + LL:</span><span className="font-bold">1.50</span></div>
-                      <div className="flex justify-between text-[10px]"><span>DL + QL:</span><span className="font-bold">1.20</span></div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* 3.3: Material Behavior Visual */}
-                <div className="p-4 bg-white border border-[#cdc0aa] rounded-xl shadow-sm">
-                  <h4 className="text-[10px] font-bold mb-3 uppercase text-blue-900 flex items-center gap-2">
-                    <Activity className="w-4 h-4 text-blue-500" />
-                    3.3 Stress-Strain Characteristics
-                  </h4>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <p className="text-[9.5px] font-bold text-center border-b border-gray-100 pb-1">Concrete (IS 456)</p>
-                      <svg viewBox="0 0 100 65" className="w-full bg-gray-50/50 rounded-lg border border-gray-200">
-                        <path d="M 10 50 Q 40 50 60 20 L 95 20" fill="none" stroke="#2870c8" strokeWidth="1" strokeLinecap="round" />
-                        <line x1="10" y1="50" x2="95" y2="50" stroke="#3a2a1a" strokeWidth="0.5" />
-                        <line x1="10" y1="10" x2="10" y2="50" stroke="#3a2a1a" strokeWidth="0.5" />
-                        <text x="60" y="15" fontSize="5" fill="#2870c8" fontWeight="bold">0.447fck</text>
-                        <line x1="60" y1="20" x2="60" y2="50" stroke="#28a040" strokeWidth="0.4" strokeDasharray="1,1" />
-                        <text x="60" y="58" fontSize="4.5" fill="#28a040" textAnchor="middle">0.002</text>
-                        <text x="95" y="58" fontSize="4.5" fill="#3a2a1a" textAnchor="end">0.0035</text>
-                      </svg>
-                    </div>
-                    <div className="space-y-2">
-                      <p className="text-[9.5px] font-bold text-center border-b border-gray-100 pb-1">Steel (Fe 415/500)</p>
-                      <svg viewBox="0 0 100 65" className="w-full bg-gray-50/50 rounded-lg border border-gray-200">
-                        <path d="M 10 50 L 55 20 L 95 20" fill="none" stroke="#c82020" strokeWidth="1" strokeLinecap="round" />
-                        <line x1="10" y1="50" x2="95" y2="50" stroke="#3a2a1a" strokeWidth="0.5" />
-                        <line x1="10" y1="10" x2="10" y2="50" stroke="#3a2a1a" strokeWidth="0.5" />
-                        <text x="55" y="15" fontSize="5" fill="#c82020" fontWeight="bold">0.87fy</text>
-                        <text x="55" y="58" fontSize="4.5" fill="#c82020" textAnchor="middle">εy</text>
-                        <line x1="25" y1="50" x2="25" y2="40" stroke="#6a4020" strokeWidth="0.4" />
-                        <text x="25" y="58" fontSize="3.5" fill="#6a4020" textAnchor="middle">0.002 Proof</text>
-                      </svg>
-                    </div>
-                  </div>
-                  <div className="mt-4 p-3 bg-amber-50/30 rounded-lg border border-amber-100 space-y-2">
-                    <p className="text-[9.5px] italic text-[#5a4030]">
-                      Concrete strength is factored by 0.67 for size effect, then by γc=1.5 for design: 
-                      <span className="font-bold text-blue-700 ml-1">0.67/1.5 ≈ 0.447fck</span>
-                    </p>
-                    <p className="text-[9.5px] italic text-[#5a4030]">
-                      Min Yield Strain: <InlineMath math="\epsilon_y = \frac{0.87f_y}{E_s} + 0.002" />
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          )}
-
-          {activeTab === 'procedures' && (
-            <motion.div
-              key="procedures"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="space-y-6 pb-8"
-            >
-              <div className="flex justify-between items-center px-1">
-                <div>
-                  <h3 className="text-[13px] font-bold text-[#3a2a1a] flex items-center gap-2">
-                    <Layers className="w-4 h-4 text-[#7a4820]" />
-                    Design Procedures per IS 456
+                  <h3 className="text-base font-bold text-white tracking-wide">
+                    Limit State of Collapse: Flexure — Doubly Reinforced Beams
                   </h3>
-                  <p className="text-[10px] text-[#9a7a58]">Step-wise logic for rectangular and flanged RC beams.</p>
-                </div>
-                <BookOpen className="w-5 h-5 text-[#9a7a58] opacity-20" />
-              </div>
-
-              {/* Rectangular Beam Procedures */}
-              <div className="space-y-4">
-                <div className="p-4 bg-white border border-[#cdc0aa] rounded-xl shadow-sm border-t-2 border-t-amber-500">
-                  <h4 className="text-[11px] font-bold mb-3 uppercase tracking-wider text-[#7a4820]">
-                    4.2 Design of Rectangular Beams
-                  </h4>
-                  
-                  <div className="space-y-4">
-                    {/* Case I */}
-                    <div className="border-l-4 border-amber-300 pl-3 bg-amber-50/20 p-2.5 rounded-r-lg">
-                      <div className="flex items-center gap-2 mb-2 font-bold text-[10.5px] text-[#3a2a1a]">
-                        <span className="bg-amber-100 text-amber-800 px-1.5 rounded">Case I</span>
-                        <span>Dimensions (b, d) are Known</span>
-                      </div>
-                      <div className="text-[10px] text-[#5a4030] space-y-2">
-                        <p>1. Calculate <InlineMath math="M_{u,lim} = Q \cdot f_{ck} \cdot b \cdot d^2" />.</p>
-                        <p>2. Compare Design Moment <InlineMath math="M_u" /> with <InlineMath math="M_{u,lim}" />:</p>
-                        <ul className="pl-4 space-y-1 font-medium">
-                          <li className="text-green-800">• If <InlineMath math="M_u \le M_{u,lim}" />: <strong>Singly Reinforced</strong>. Calculate <InlineMath math="A_{st}" />.</li>
-                          <li className="text-red-800">• If <InlineMath math="M_u > M_{u,lim}" />: <strong>Doubly Reinforced</strong>. Provide <InlineMath math="A_{sc}" /> to handle excess moment.</li>
-                        </ul>
-                      </div>
-                    </div>
-
-                    {/* Case II */}
-                    <div className="border-l-4 border-emerald-200 pl-3 bg-emerald-50/20 p-2.5 rounded-r-lg">
-                      <div className="flex items-center gap-2 mb-2 font-bold text-[10.5px] text-[#3a2a1a]">
-                        <span className="bg-emerald-100 text-emerald-800 px-1.5 rounded">Case II</span>
-                        <span>Dimensions are NOT Known</span>
-                      </div>
-                      <div className="text-[10px] text-[#5a4030] space-y-2">
-                        <p>1. <strong>Economy Rule:</strong> Proportion section such that <InlineMath math="M_u \approx M_{u,lim}" />. Adopt <InlineMath math="b \approx 0.5d" />.</p>
-                        <p>2. Find effective depth <InlineMath math="d = \sqrt{M_u / (Q \cdot f_{ck} \cdot b)}" />.</p>
-                        <p>3. Check Serviceability (span/depth ratio) for final dimension adoption.</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Flanged Beam Procedures */}
-                <div className="p-4 bg-white border border-[#cdc0aa] rounded-xl shadow-sm border-t-2 border-t-blue-500">
-                  <h4 className="text-[11px] font-bold mb-4 uppercase tracking-wider text-blue-900 flex items-center gap-2">
-                    <BookOpen className="w-4 h-4" />
-                    4.3 Design of Flanged Sections
-                  </h4>
-                  
-                  <div className="mb-6">
-                    <p className="text-[10px] font-bold text-blue-800 mb-2 uppercase border-b border-blue-50 pb-1">Context: Effective Width Concept</p>
-                    <EffectiveWidthVisual />
-                  </div>
-
-                  <div className="flex gap-3 mb-6">
-                    <div className="flex-1 bg-blue-50/30 p-2 rounded-lg border border-blue-100 text-center">
-                      <p className="text-[9px] font-bold text-blue-800">T-Beam (bf)</p>
-                      <p className="text-[8px] font-mono mt-1 opacity-70">l0/6 + bw + 6Df</p>
-                    </div>
-                    <div className="flex-1 bg-blue-50/30 p-2 rounded-lg border border-blue-100 text-center">
-                      <p className="text-[9px] font-bold text-blue-800">L-Beam (bf)</p>
-                      <p className="text-[8px] font-mono mt-1 opacity-70">l0/12 + bw + 3Df</p>
-                    </div>
-                  </div>
-                  
-                  <div className="space-y-6">
-                    <p className="text-[10.5px] font-bold text-blue-900 flex items-center gap-2 border-l-4 border-blue-400 pl-2">
-                      <Activity className="w-3 h-3" /> Analysis Logic (N.A. Location)
-                    </p>
-                    
-                    <div className="space-y-4">
-                      {/* Case A */}
-                      <div className="p-3 border border-green-100 rounded-xl bg-green-50/5">
-                        <div className="flex justify-between items-center mb-2">
-                          <p className="text-[10px] font-bold text-green-800 uppercase">Case I: xu ≤ Df</p>
-                          <span className="text-[8px] bg-green-100 px-1.5 rounded text-green-700">Rectangular</span>
-                        </div>
-                        <p className="text-[9.5px] text-green-700 leading-tight mb-3 italic">Neutral Axis falls within the flange. The total compression is provided by the rectangular area (bf × xu).</p>
-                        <TBeamAnalysisVisual caseType="A" />
-                        <div className="mt-3 p-2 bg-green-50 rounded border border-green-100">
-                           <p className="text-[9px] font-bold text-green-900">Governing Formula:</p>
-                           <BlockMath math="M_u = 0.36 \cdot f_{ck} \cdot b_f \cdot x_u (d - 0.42 x_u)" />
-                        </div>
-                      </div>
-
-                      {/* Case B */}
-                      <div className="p-3 border border-red-100 rounded-xl bg-red-50/5">
-                        <div className="flex justify-between items-center mb-2">
-                          <p className="text-[10px] font-bold text-red-800 uppercase">Case II: xu {'>'} Df</p>
-                          <span className="text-[8px] bg-red-100 px-1.5 rounded text-red-700">T-Shaped</span>
-                        </div>
-                        <p className="text-[9.5px] text-red-700 leading-tight mb-3 italic">Neutral Axis falls in the web. Compression zone is now T-shaped. Annex G logic applies.</p>
-                        <TBeamAnalysisVisual caseType="B" />
-                        <div className="mt-3 p-2 bg-red-50 rounded border border-red-100">
-                           <p className="text-[9px] font-bold text-red-900">Decomposition Rule:</p>
-                           <p className="text-[8.5px] text-red-800 leading-relaxed italic">The compression force C is split: C_web (bw area) + C_flange (overhanging flange area).</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* DRS detail */}
-                <div className="p-3 bg-white border border-[#cdc0aa] rounded-xl shadow-sm">
-                   <h4 className="text-[10px] font-bold mb-2 uppercase text-[#c82020]">Doubly Reinforced Mechanics</h4>
-                   <div className="bg-[#fdf8f2] p-2.5 rounded-lg border border-[#f0ebe0] space-y-2 text-[9.5px]">
-                      <div className="flex justify-between text-[#3a2a1a] font-medium border-b border-[#f0ebe0] pb-1">
-                        <span>Total Tension Steel:</span>
-                        <InlineMath math="A_{st} = A_{st1} + A_{st2}" />
-                      </div>
-                      <div className="flex justify-between text-[#3a2a1a] font-medium">
-                        <span>Compression Steel:</span>
-                        <InlineMath math="A_{sc} = \frac{M_u - M_{u,lim}}{(f_{sc} - f_{cc})(d-d')}" />
-                      </div>
-                   </div>
-                </div>
-              </div>
-            </motion.div>
-          )}
-
-          {activeTab === 'shear' && (
-            <motion.div
-              key="shear"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="space-y-6 pb-8"
-            >
-              <div className="flex justify-between items-start">
-                <div>
-                  <h3 className="text-sm font-bold text-[#3a2a1a]">5.0 Design for Shear, Torsion & Bond</h3>
-                  <p className="text-[10px] text-[#9a7a58]">Diagonal tension, twisting moments, and reinforcement anchorage.</p>
-                </div>
-                <ShieldCheck className="w-5 h-5 text-amber-600 opacity-30" />
-              </div>
-
-              {/* 5.1 & 5.2: Shear Mechanics */}
-              <div className="space-y-4">
-                <div className="p-4 bg-white border border-[#cdc0aa] rounded-xl shadow-sm border-t-4 border-t-red-500">
-                  <h4 className="text-[11px] font-bold mb-3 uppercase tracking-wider text-red-900 flex items-center gap-2">
-                    <Activity className="w-4 h-4" />
-                    5.1 & 5.2 Shear Stress & Behavior
-                  </h4>
-                  
-                  <div className="space-y-3 mb-4">
-                    <p className="text-[10px] leading-relaxed text-[#5a4030]">
-                      Transverse loads create bending and shear. Nominal shear stress is calculated for rectangular beams:
-                    </p>
-                    <div className="bg-red-50 p-4 rounded-lg border border-red-100 flex flex-col items-center">
-                      <BlockMath math="\tau_v = \frac{V_u}{bd}" />
-                      <p className="text-[8px] mt-2 opacity-70">Vu: Factored Shear | b: Width | d: Effective Depth</p>
-                    </div>
-                  </div>
-
-                  <ShearStirrupVisual />
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
-                    <div className="space-y-2">
-                       <p className="text-[10px] font-bold text-[#3a2a1a]">Behavioral Comparison</p>
-                       <div className="bg-gray-50 border border-gray-100 p-3 rounded-lg text-[9px] space-y-2">
-                         <p><strong>τc:</strong> Design shear strength. Depends on %pt (<InlineMath math="\frac{100A_{st}}{bd}" />) and Grade.</p>
-                         <p><strong>τc,max:</strong> Ceiling value for Concrete Grade (prevents compression crushing).</p>
-                         <div className="p-1.5 bg-white border rounded text-[#c82020] font-bold">M20 Standard: τc,max = 2.8 N/mm²</div>
-                       </div>
-                    </div>
-                    <div className="space-y-3">
-                      <div className="p-2.5 bg-green-50/50 border border-green-100 rounded-lg">
-                        <p className="text-[9.5px] font-bold text-green-800 mb-1">Rule 1: If τv {"<"} τc</p>
-                        <p className="text-[9px] text-green-700">Safe. Provide <strong>Min Stirrups</strong> (sv ≤ 0.75d, 300mm):</p>
-                        <div className="mt-1 font-mono text-[8.5px] bg-white p-1 rounded border border-green-50 text-center">
-                           sv = (0.87 * fy * Asv) / (0.4 * b)
-                        </div>
-                      </div>
-                      <div className="p-2.5 bg-amber-50/50 border border-amber-100 rounded-lg">
-                        <p className="text-[9.5px] font-bold text-amber-800 mb-1">Rule 2: If τc {"<"} τv {"<"} τc,max</p>
-                        <p className="text-[9px] text-amber-700">Design steel for excess: <InlineMath math="V_{us} = V_u - \tau_c bd" /></p>
-                        <div className="mt-1 font-mono text-[8.5px] bg-white p-1 rounded border border-amber-50 text-center">
-                           sv = (0.87 * fy * Asv * d) / Vus
-                        </div>
-                      </div>
-                      <div className="p-2.5 bg-red-50/50 border border-red-100 rounded-lg">
-                        <p className="text-[9.5px] font-bold text-red-800 mb-1">Rule 3: If τv {">"} τc,max</p>
-                        <p className="text-[9px] text-red-700 font-bold italic">RE-DESIGN: Structural web crushing imminent.</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* 5.3: Torsion Logic */}
-                <div className="p-4 bg-white border border-[#cdc0aa] rounded-xl shadow-sm border-t-4 border-t-purple-500">
-                  <h4 className="text-[11px] font-bold mb-3 uppercase tracking-wider text-purple-900 flex items-center gap-2">
-                    <Hash className="w-4 h-4" />
-                    5.3 Design for Torsion
-                  </h4>
-                  <p className="text-[10px] text-[#5a4030] leading-relaxed mb-4">
-                    Torsion acts as "equivalent shear" and "equivalent bending". Open stirrups are forbidden; closed hoops are mandatory.
+                  <p className="text-[11px] text-amber-100/75 mt-0.5">
+                    Rigorous analysis, stress-strain distribution, design formulas, lateral restraint detailing, and live engineering calculator.
                   </p>
-
-                  <TorsionDetailVisual />
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-                    <div className="bg-purple-50 p-3 rounded-xl border border-purple-100 space-y-3">
-                      <div>
-                        <p className="text-[9.5px] font-bold text-purple-900 mb-1">Equivalent Shear (Ve)</p>
-                        <div className="bg-white p-2 rounded text-center border border-purple-100">
-                          <InlineMath math="V_e = V_u + 1.6(T_u / b)" />
-                        </div>
-                      </div>
-                      <div>
-                         <p className="text-[9.5px] font-bold text-purple-900 mb-1">Spacing sv (Min of):</p>
-                         <ul className="text-[8.5px] text-purple-800 space-y-1">
-                           <li>• Stress-based: <InlineMath math="\frac{0.87 f_y A_{sv} b_1 d_1}{T_u + 0.4 V_u b_1}" /></li>
-                           <li>• Shear-based: <InlineMath math="\frac{0.87 f_y A_{sv}}{(\tau_{ve} - \tau_c)b}" /></li>
-                           <li>• Geometry: <InlineMath math="\frac{x_1 + y_1}{4}" /></li>
-                           <li>• Code Max: 300 mm</li>
-                         </ul>
-                      </div>
-                    </div>
-
-                    <div className="space-y-3">
-                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                        <p className="text-[9px] font-bold mb-2 uppercase text-gray-700 border-b pb-1">Combined Moment (Me)</p>
-                        <p className="text-[8.5px] mb-2">Torsion adds to flexure: <InlineMath math="M_t = T_u \frac{1+D/b}{1.7}" /></p>
-                        <div className="space-y-1 text-[9px]">
-                           <div className="flex justify-between"><span>Tension Face:</span><span className="font-bold">Me1 = Mu + Mt</span></div>
-                           <div className="flex justify-between"><span>Compr. Face:</span><span className="font-bold">Me2 = Mt - Mu</span></div>
-                        </div>
-                      </div>
-                      <div className="p-3 bg-blue-50 border border-blue-100 rounded-lg">
-                         <p className="text-[9.5px] font-bold text-blue-900 flex items-center gap-2"><CheckCircle className="w-3 h-3"/> Side Face Reinforcement</p>
-                         <p className="text-[8.5px] text-blue-800 italic mt-1 leading-relaxed">
-                           Required if overall depth D {">"} 450 mm when torsion is present. 
-                           Area = 0.1% Web Area, distributed equally on both faces.
-                         </p>
-                      </div>
-                    </div>
-                  </div>
                 </div>
+              </div>
 
-                {/* 5.4, 5.5, 5.6: Bond & Anchorage */}
-                <div className="p-4 bg-white border border-[#cdc0aa] rounded-xl shadow-sm border-t-4 border-t-emerald-500">
-                  <h4 className="text-[11px] font-bold mb-3 uppercase tracking-wider text-emerald-900 flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4" />
-                    5.4 - 5.6 Bond & Anchorage
+              {/* Subtopic Quick Links */}
+              <div className="flex flex-wrap gap-1.5 p-2 bg-[#eae2d2] rounded-xl border border-[#d0c0a0]">
+                {[
+                  { hash: '#doubly-reasons', label: '1. Why Provided' },
+                  { hash: '#doubly-stress-strain', label: '2. Stress & Strain Distribution' },
+                  { hash: '#doubly-superposition', label: '3. Superposition Model' },
+                  { hash: '#doubly-equations', label: '4. Governing Formulas' },
+                  { hash: '#doubly-table-f', label: '5. SP:16 Table F & Steps' },
+                  { hash: '#doubly-detailing', label: '6. Lateral Stirrups (Restraint)' },
+                ].map((item, idx) => (
+                  <a
+                    key={idx}
+                    href={item.hash}
+                    className="px-2.5 py-1 text-[10px] font-semibold bg-white text-[#5a3a1a] hover:bg-[#3a2a1a] hover:text-white rounded-lg transition-all shadow-xs border border-[#cdc0aa]"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </div>
+
+              {/* SECTION 1: WHY DOUBLY REINFORCED SECTIONS ARE PROVIDED */}
+              <div id="doubly-reasons" className="p-5 bg-white border border-[#cdc0aa] rounded-2xl shadow-sm space-y-3">
+                <div className="flex items-center gap-2 border-b border-[#e8ded0] pb-2">
+                  <BookOpen className="w-4 h-4 text-[#7a4820]" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#7a4820]">
+                    1. Fundamental Definition & Why Doubly Reinforced Beams Are Provided
                   </h4>
-                  
-                  <div className="space-y-6">
-                    <div className="flex flex-col md:flex-row gap-4">
-                      <div className="flex-1">
-                        <p className="text-[10px] font-bold mb-2">Development Length (Ld)</p>
-                        <div className="bg-emerald-50 p-3 rounded-lg border border-emerald-100 text-center">
-                          <BlockMath math="L_d = \frac{\phi \sigma_s}{4 \tau_{bd}}" />
-                          <p className="text-[8px] opacity-70 mt-1 italic">Stress transfer without slippage</p>
-                        </div>
-                      </div>
-                      <div className="flex-1 grid grid-cols-2 gap-2 text-[8.5px]">
-                        <div className="p-2 bg-emerald-50/30 border border-emerald-100 rounded-lg flex flex-col items-center text-center">
-                           <span className="font-bold text-emerald-800">Deformed Bars</span>
-                           <span className="text-emerald-700">τbd × 1.6</span>
-                           <span className="text-[7.5px] opacity-70">Mechanical ribs extra bond</span>
-                        </div>
-                        <div className="p-2 bg-emerald-50/30 border border-emerald-100 rounded-lg flex flex-col items-center text-center">
-                           <span className="font-bold text-emerald-800">Compression</span>
-                           <span className="text-emerald-700">τbd × 1.25</span>
-                           <span className="text-[7.5px] opacity-70">Poisson effect expansion</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <AnchorageVisual />
-
-                    <div className="space-y-4">
-                      <div className="p-3 bg-gray-50 border border-gray-100 rounded-xl relative">
-                        <p className="text-[9.5px] font-bold text-emerald-900 mb-3 uppercase flex items-center gap-2">
-                           <Calculator className="w-3.5 h-3.5" /> Lap Splice Rules (IS 456 Cl. 26.2.5)
-                        </p>
-                        <LapSpliceVisual />
-                        <div className="grid grid-cols-3 gap-2 mt-4">
-                           <div className="p-2 bg-white rounded border border-gray-200 text-center">
-                             <p className="text-[8px] font-bold text-gray-500 uppercase">Flexural Tension</p>
-                             <p className="text-[9.5px] font-mono">max(Ld, 300)</p>
-                           </div>
-                           <div className="p-2 bg-white rounded border border-gray-200 text-center">
-                             <p className="text-[8px] font-bold text-gray-500 uppercase">Direct Tension</p>
-                             <p className="text-[9.5px] font-mono">max(2Ld, 30φ)</p>
-                           </div>
-                           <div className="p-2 bg-white rounded border border-gray-200 text-center">
-                             <p className="text-[8px] font-bold text-gray-500 uppercase">Compression</p>
-                             <p className="text-[9.5px] font-mono">Ld (min 24φ)</p>
-                           </div>
-                        </div>
-                        <div className="mt-4 p-2 bg-amber-50 rounded border border-amber-100 text-[8.5px] text-amber-900 italic">
-                          <strong>Note:</strong> Splice factors (1.4 or 2.0) apply if cover {"<"} 2φ or spacing {"<"} 6φ. Different diameters? Use smaller bar φ for length.
-                        </div>
-                      </div>
-
-                      <div className="p-4 bg-[#3a2a1a] rounded-xl text-white shadow-md">
-                        <p className="text-[10px] font-bold mb-2 flex items-center gap-2">
-                          <ShieldCheck className="w-4 h-4 text-amber-300" />
-                          5.6 Flexural Bond: The Support Constraint
-                        </p>
-                        <div className="flex gap-4 items-center">
-                          <div className="flex-1 bg-white/10 p-2 rounded-lg text-center">
-                            <BlockMath math="L_d \le \frac{M_1}{V} + L_0" />
-                          </div>
-                          <p className="flex-1 text-[9px] opacity-90 leading-relaxed">
-                            Ensures tension bars don't slip near supports. <br/>
-                            <span className="text-amber-200 font-bold">1.3 Multiplier</span> applies if end of reinforcement is confined by compressive reaction.
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
                 </div>
-              </div>
-            </motion.div>
-          )}
-
-          {activeTab === 'service' && (
-            <motion.div
-              key="service"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="space-y-6 pb-8"
-            >
-              <div className="flex justify-between items-start">
-                <div>
-                  <h3 className="text-sm font-bold text-[#3a2a1a]">6.0 Limit States of Serviceability</h3>
-                  <p className="text-[10px] text-[#9a7a58]">Ensuring functionality, durability, and aesthetics via Deflection & Cracking control.</p>
-                </div>
-                <Activity className="w-5 h-5 text-[#3a2a1a] opacity-20" />
-              </div>
-
-              {/* 6.1 Section Elastic Theory */}
-              <div className="p-4 bg-white border border-[#cdc0aa] rounded-xl shadow-sm border-t-4 border-t-indigo-500">
-                <h4 className="text-[11px] font-bold mb-3 uppercase tracking-wider text-indigo-900 flex items-center gap-2">
-                  <Hash className="w-4 h-4" />
-                  6.1 Elastic Theory of Sections
-                </h4>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                  <div className="p-2.5 bg-indigo-50/50 border border-indigo-100 rounded-lg">
-                    <p className="text-[9.5px] font-bold text-indigo-800 mb-1">Uncracked</p>
-                    <p className="text-[8.5px] text-indigo-700 leading-tight">Moment <InlineMath math="M < M_{cr}" />. Concrete tensile stress ≤ Modulus of Rupture (<InlineMath math="0.7\sqrt{f_{ck}}" />). Moment of inertia is Gross (<InlineMath math="I_g" />).</p>
-                  </div>
-                  <div className="p-2.5 bg-amber-50/50 border border-amber-100 rounded-lg">
-                    <p className="text-[9.5px] font-bold text-amber-800 mb-1">Cracked</p>
-                    <p className="text-[8.5px] text-amber-700 leading-tight">Moment <InlineMath math="M \gg M_{cr}" />. Tension zone concrete carries zero stress. All tension in steel. Inertia drops to <InlineMath math="I_{cr}" />.</p>
-                  </div>
-                  <div className="p-2.5 bg-emerald-50/50 border border-emerald-100 rounded-lg">
-                    <p className="text-[9.5px] font-bold text-emerald-800 mb-1">Partially Cracked</p>
-                    <p className="text-[8.5px] text-emerald-700 leading-tight">Transition phase (Tension Stiffening). Codes use <strong>Effective Inertia</strong> (<InlineMath math="I_{eff}" />), a weighted average of Ig and Icr.</p>
-                  </div>
-                </div>
-                <div className="mt-4 p-3 bg-gray-50 rounded-lg text-center border border-gray-100">
-                   <p className="text-[10px] font-bold text-gray-700 mb-2 italic">Effective Moment of Inertia (IS 456 Annex C)</p>
-                   <BlockMath math="I_{eff} = \frac{I_{cr}}{1 - \frac{1.2 M_{cr}}{M}(1 - \frac{x}{d})\frac{I_{cr}}{I_g}}" />
-                   <p className="text-[8px] text-gray-500">Bounded as: <InlineMath math="I_{cr} \le I_{eff} \le I_g" /></p>
-                </div>
-              </div>
-
-              {/* 6.2 Deflection Mechanics */}
-              <div className="p-4 bg-white border border-[#cdc0aa] rounded-xl shadow-sm border-t-4 border-t-red-500">
-                <h4 className="text-[11px] font-bold mb-3 uppercase tracking-wider text-red-900 flex items-center gap-2">
-                  <Activity className="w-4 h-4" />
-                  6.2 Short & Long-Term Deflections
-                </h4>
                 
-                <DeflectionVisual />
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-                  <div className="p-3 bg-red-50/50 border border-red-100 rounded-xl">
-                    <p className="text-[10px] font-bold text-red-900 mb-2 uppercase border-b border-red-100 pb-1">Instantaneous (Short-Term)</p>
-                    <ul className="text-[9px] text-red-800 space-y-1.5">
-                      <li>• Elastic deflection upon load application.</li>
-                      <li>• Calculated using <InlineMath math="E_c = 5000\sqrt{f_{ck}}" />.</li>
-                      <li>• Uses <InlineMath math="I_{eff}" /> for sectional stiffness.</li>
-                    </ul>
-                  </div>
-                  <div className="p-3 bg-amber-50/50 border border-amber-100 rounded-xl">
-                    <p className="text-[10px] font-bold text-amber-900 mb-2 uppercase border-b border-amber-100 pb-1">Long-Term Effects</p>
-                    <div className="space-y-2 text-[9px] text-amber-800">
-                      <p><strong>Creep:</strong> Deformation under sustained load. Factor <InlineMath math="\theta" /> ranges from 2.2 (7-day) to 1.1 (1-year).</p>
-                      <p><strong>Shrinkage:</strong> Concrete drying induces downward curvature in asymmetric sections.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* 6.3 Control Strategy */}
-              <div className="p-4 bg-white border border-[#cdc0aa] rounded-xl shadow-sm border-t-4 border-t-blue-500">
-                <h4 className="text-[11px] font-bold mb-3 uppercase tracking-wider text-blue-900 flex items-center gap-2">
-                  <Layers className="w-4 h-4" />
-                  6.3 Empirical Control of Deflection
-                </h4>
-                <p className="text-[10px] text-blue-800 mb-4 opacity-80 leading-relaxed italic">
-                  Calculating exact deflections is complex. IS 456 uses a simplified "Span-to-Effective Depth" (L/d) limit approach.
+                <p className="text-[11px] text-[#4a3525] leading-relaxed">
+                  A <strong>Doubly Reinforced Concrete Beam</strong> is an RCC flexural member that contains longitudinal steel reinforcement in both the <strong>tension zone</strong> (bottom in sagging moment) and the <strong>compression zone</strong> (top in sagging moment). While concrete has high compressive strength, practical structural and architectural conditions frequently require compression steel (<InlineMath math="A_{sc}" />).
                 </p>
 
-                <div className="grid grid-cols-3 gap-2 mb-4">
-                  <div className="p-2 bg-blue-50/50 border border-blue-200 rounded-lg text-center">
-                    <p className="text-[8px] font-bold text-blue-400">CANTILEVER</p>
-                    <p className="text-[14px] font-bold text-blue-900 italic">7</p>
-                  </div>
-                  <div className="p-2 bg-blue-50/50 border border-blue-200 rounded-lg text-center shadow-inner">
-                    <p className="text-[8px] font-bold text-blue-400 uppercase">Simply Supported</p>
-                    <p className="text-[14px] font-bold text-blue-900 italic">20</p>
-                  </div>
-                  <div className="p-2 bg-blue-50/50 border border-blue-200 rounded-lg text-center">
-                    <p className="text-[8px] font-bold text-blue-400">CONTINUOUS</p>
-                    <p className="text-[14px] font-bold text-blue-900 italic">26</p>
-                  </div>
-                </div>
-
-                <div className="bg-[#f5f0e8] p-3 rounded-lg border border-[#cdc0aa]">
-                  <p className="text-[9.5px] font-bold text-[#7a4820] mb-2 uppercase flex items-center gap-2">
-                    <Calculator className="w-3.5 h-3.5" /> Modification Factors
-                  </p>
-                  <div className="space-y-2 text-[9px] text-[#5a4030]">
-                    <div className="flex justify-between items-center border-b border-white pb-1">
-                      <span><strong>k1:</strong> Tension Steel Amount</span>
-                      <span className="text-[8px] opacity-70 italic">Higher Ast reduces limit</span>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                  {[
+                    {
+                      num: '1',
+                      title: 'Architectural & Clearance Restrictions',
+                      desc: 'When headroom, aesthetics, or plumbing ducts restrict cross-sectional dimensions (b and D), preventing the increase of depth to take higher bending moments.',
+                    },
+                    {
+                      num: '2',
+                      title: 'Factored Moment Exceeds Limiting Capacity (Mu > Mu,lim)',
+                      desc: 'If a singly reinforced beam cannot resist Mu without becoming over-reinforced (which IS 456 strictly forbids due to brittle, sudden crushing), compression steel is added to form an internal steel-steel resisting couple.',
+                    },
+                    {
+                      num: '3',
+                      title: 'Moment Reversal & Dynamic Actions',
+                      desc: 'Continuous beams over supports, frames resisting lateral wind, seismic (earthquake) reversals, or blast vibrations where bending moments alternate between sagging and hogging.',
+                    },
+                    {
+                      num: '4',
+                      title: 'Long-Term Deflection & Creep Reduction',
+                      desc: 'Compression steel significantly curbs time-dependent deflection caused by concrete creep and shrinkage (IS 456 Cl. 23.2.1 provides higher modification factors for compression steel).',
+                    },
+                    {
+                      num: '5',
+                      title: 'Dramatically Enhanced Section Ductility',
+                      desc: 'Compression reinforcement increases curvature ductility and plastic rotation capacity at collapse, providing ample warning and energy dissipation prior to failure.',
+                    },
+                    {
+                      num: '6',
+                      title: 'Stirrup Anchoring & Rigidity',
+                      desc: 'Top longitudinal bars firmly support and anchor transverse shear stirrups, holding the reinforcing cage rigid against displacement during vibration and concrete pouring.',
+                    },
+                  ].map((item, i) => (
+                    <div key={i} className="p-3 bg-[#faf6f0] border border-[#e2d5c3] rounded-xl flex gap-3 items-start">
+                      <span className="w-5 h-5 rounded-full bg-[#7a4820] text-white flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">
+                        {item.num}
+                      </span>
+                      <div>
+                        <h5 className="text-[11px] font-bold text-[#3a2a1a] mb-0.5">{item.title}</h5>
+                        <p className="text-[10px] text-[#6b523e] leading-snug">{item.desc}</p>
+                      </div>
                     </div>
-                    <div className="flex justify-between items-center border-b border-white pb-1">
-                      <span><strong>k2:</strong> Compression Steel Amount</span>
-                      <span className="text-[8px] font-bold text-green-700">Increases limit</span>
-                    </div>
-                    <div className="flex justify-between items-center pb-1">
-                      <span><strong>k3:</strong> Flange Ratio (bw/bf)</span>
-                      <span className="text-[8px] opacity-70">Reduces limit for T-beams</span>
-                    </div>
-                  </div>
-                  <div className="mt-2 text-center text-red-900 font-bold text-[10px]">
-                    Required Effective Depth (d) ≥ Span / (Basic × k1 × k2 × k3)
-                  </div>
+                  ))}
                 </div>
               </div>
 
-              {/* 6.4 Cracking Control */}
-              <div className="p-4 bg-white border border-[#cdc0aa] rounded-xl shadow-sm border-t-4 border-t-emerald-500">
-                <h4 className="text-[11px] font-bold mb-3 uppercase tracking-wider text-emerald-900 flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4" />
-                  6.4 Control of Cracking
-                </h4>
-                <p className="text-[10px] text-emerald-800 opacity-80 mb-4 leading-relaxed">
-                  Cracking is inevitable in RC tension zones. IS 456 detatiling rules aim to control <strong>Crack Widths</strong> for aesthetics and corrosion prevention.
+              {/* SECTION 2: STRAIN AND STRESS DISTRIBUTION */}
+              <div id="doubly-stress-strain" className="p-5 bg-white border border-[#cdc0aa] rounded-2xl shadow-sm space-y-4">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-[#e8ded0] pb-2 gap-2">
+                  <div className="flex items-center gap-2">
+                    <Layers className="w-4 h-4 text-[#7a4820]" />
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#7a4820]">
+                      2. Strain and Stress Distribution in Doubly Reinforced Beam (LSM)
+                    </h4>
+                  </div>
+                  <span className="text-[9px] font-mono font-bold px-2 py-0.5 bg-amber-100 text-[#7a4820] rounded border border-amber-300">
+                    IS 456 Cl. 38.1 & Annex G
+                  </span>
+                </div>
+
+                <p className="text-[11px] text-[#5a4030]">
+                  The fundamental strain and stress profiles across the cross-section under ultimate limit state conditions. Plane sections remain plane after bending, giving a linear strain distribution. The concrete compression zone consists of a parabolic curve up to strain 0.002 and a rectangular block up to ultimate concrete strain 0.0035.
                 </p>
 
-                <div className="grid grid-cols-3 gap-2 mb-6">
-                  <div className="p-2 border border-emerald-100 rounded-lg bg-emerald-50/30 text-center">
-                    <p className="text-[8px] text-emerald-600 font-bold uppercase mb-1">Mild Exp.</p>
-                    <p className="text-[11px] font-bold text-emerald-900">0.3 mm</p>
+                {/* STRAIN AND STRESS DISTRIBUTION SVG VISUAL */}
+                <div className="bg-[#fcfaf7] border border-[#d8cebb] rounded-xl p-3 shadow-inner">
+                  <div className="text-center font-bold text-[11px] text-[#3a2a1a] mb-2 tracking-wide">
+                    Strain and Stress Distribution in Doubly Reinforced Beam under Limit State Method
                   </div>
-                  <div className="p-2 border border-emerald-100 rounded-lg bg-emerald-50/30 text-center">
-                    <p className="text-[8px] text-emerald-600 font-bold uppercase mb-1">Moderate</p>
-                    <p className="text-[11px] font-bold text-emerald-900">0.2 mm</p>
-                  </div>
-                  <div className="p-2 border border-emerald-100 rounded-lg bg-emerald-50/30 text-center">
-                    <p className="text-[8px] text-emerald-600 font-bold uppercase mb-1">Severe</p>
-                    <p className="text-[11px] font-bold text-emerald-900">0.1 mm</p>
-                  </div>
-                </div>
+                  <svg viewBox="0 0 860 380" className="w-full h-auto bg-white rounded-lg border border-[#e4dcd0]">
+                    <defs>
+                      <marker id="arr-dark" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#3a2a1a"/></marker>
+                      <marker id="arr-dark-rev" markerWidth="6" markerHeight="6" refX="1" refY="3" orient="auto"><path d="M6,0 L0,3 L6,6 Z" fill="#3a2a1a"/></marker>
+                      <marker id="arr-blue" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1d4ed8"/></marker>
+                      <marker id="arr-teal" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0d9488"/></marker>
+                      <marker id="arr-red" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#dc2626"/></marker>
+                    </defs>
 
-                <CrackControlVisual />
+                    {/* SUB-PANEL LABELS */}
+                    <text x="110" y="24" textAnchor="middle" fontSize="11" fill="#3a2a1a" fontWeight="bold">Cross Section</text>
+                    <text x="350" y="24" textAnchor="middle" fontSize="11" fill="#3a2a1a" fontWeight="bold">Strain Diagram (ε)</text>
+                    <text x="660" y="24" textAnchor="middle" fontSize="11" fill="#3a2a1a" fontWeight="bold">Stress Block & Resultant Forces</text>
 
-                <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-3 bg-emerald-50/20 border border-emerald-100 rounded-xl">
-                    <p className="text-[10px] font-bold text-emerald-900 mb-2 uppercase border-b border-emerald-100 pb-1">Bar Spacing Rule</p>
-                    <p className="text-[9px] text-emerald-800 leading-relaxed italic">
-                      Crack width depends heavily on the distance to the nearest reinforcing bar. Strictly limiting <strong>Center-to-Center Spacing</strong> of tension bars is the primary control mechanism.
-                    </p>
-                  </div>
-                  <div className="p-3 bg-emerald-50/20 border border-emerald-100 rounded-xl">
-                    <p className="text-[10px] font-bold text-emerald-900 mb-2 uppercase border-b border-emerald-100 pb-1">Surface Control</p>
-                    <p className="text-[9px] text-emerald-800 leading-relaxed italic">
-                      In deep beams (D {'>'} 450mm), <strong>Side Face Reinforcement</strong> (0.1% web area) controls thermal and shrinkage-induced web cracking.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          )}
-
-          {activeTab === 'formulas' && (
-             <motion.div
-               key="formulas"
-               initial={{ opacity: 0 }}
-               animate={{ opacity: 1 }}
-               className="grid gap-3 pb-8"
-             >
-               <div className="p-3 bg-white border border-[#d8cebb] rounded-xl shadow-sm border-t-2 border-t-amber-500 text-[#3a2a1a]">
-                  <p className="text-[10px] font-bold text-[#3a2a1a] mb-2 uppercase tracking-tight flex items-center gap-2">
-                    <Activity className="w-4 h-4 text-amber-600" />
-                    2.5 Flexure & Shear Equations
-                  </p>
-                  <div className="space-y-4">
-                     <div className="border-b border-[#f0ebe0] pb-2">
-                        <p className="text-[9px] text-[#9a7a58] mb-1 italic">Neutral Axis Depth (xu):</p>
-                        <BlockMath math="x_u = \frac{0.87 f_y A_{st}}{0.36 f_{ck} b}" />
-                     </div>
-                     <div className="border-b border-[#f0ebe0] pb-2">
-                        <p className="text-[9px] text-[#9a7a58] mb-1 italic">Moment of Resistance (Mu):</p>
-                        <BlockMath math="M_u = 0.36 f_{ck} b x_u (d - 0.42 x_u)" />
-                     </div>
-                     <div className="border-b border-[#f0ebe0] pb-2">
-                        <p className="text-[9px] text-[#9a7a58] mb-1 italic">Shear Reinforcement (Vertical):</p>
-                        <BlockMath math="V_{us} = \frac{0.87 f_y A_{sv} d}{s_v}" />
-                     </div>
-                     <div>
-                        <p className="text-[9px] text-[#9a7a58] mb-2 italic text-blue-700">Flanged Beam Effective Width (bf):</p>
-                        <div className="grid grid-cols-2 gap-2 text-[8px] font-mono text-[#3a2a1a]">
-                           <div className="bg-blue-50/50 p-1.5 rounded border border-blue-100 flex flex-col items-center">
-                             <span className="font-bold text-blue-800 mb-1 uppercase">T-Beam</span>
-                             <InlineMath math="l_0 / 6 + b_w + 6D_f" />
-                           </div>
-                           <div className="bg-blue-50/50 p-1.5 rounded border border-blue-100 flex flex-col items-center">
-                             <span className="font-bold text-blue-800 mb-1 uppercase">L-Beam</span>
-                             <InlineMath math="l_0 / 12 + b_w + 3D_f" />
-                           </div>
-                        </div>
-                     </div>
-                  </div>
-               </div>
-
-               <div className="p-3 bg-white border border-[#d8cebb] rounded-xl shadow-sm border-t-2 border-t-green-500">
-                  <p className="text-[10px] font-bold text-[#3a2a1a] mb-2 uppercase tracking-tight flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-green-600" />
-                    Bond & Detailing Rules
-                  </p>
-                  <div className="space-y-3">
-                    <div className="flex justify-between items-center bg-gray-50 p-2 rounded">
-                        <span className="text-[10px] font-bold">Dev. Length (Ld):</span>
-                        <InlineMath math="L_d = \frac{\phi \sigma_s}{4 \tau_{bd}}" />
-                    </div>
+                    {/* ===================== PART 1: CROSS SECTION ===================== */}
+                    {/* Beam Concrete Body */}
+                    <rect x="50" y="45" width="120" height="240" fill="#f0ebe0" stroke="#3a2a1a" strokeWidth="1.8" rx="2" />
+                    {/* Concrete compression zone fill */}
+                    <rect x="50" y="45" width="120" height="110" fill="#dbeafe" fillOpacity="0.5" />
                     
-                    <div className="p-2 border border-amber-100 bg-amber-50/20 rounded-lg shadow-inner">
-                      <p className="text-[9.5px] font-bold text-[#7a4820] mb-2">IS 456 Nominal Cover (Table 16):</p>
-                      <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[8.5px] text-[#5a4030]">
-                         <div className="flex justify-between border-b border-amber-100/30 pb-0.5"><span>Mild:</span><span className="font-bold">20 mm</span></div>
-                         <div className="flex justify-between border-b border-amber-100/30 pb-0.5"><span>Moderate:</span><span className="font-bold">30 mm</span></div>
-                         <div className="flex justify-between border-b border-amber-100/30 pb-0.5"><span>Severe:</span><span className="font-bold">45 mm</span></div>
-                         <div className="flex justify-between border-b border-amber-100/30 pb-0.5"><span>Very Severe:</span><span className="font-bold">50 mm</span></div>
+                    {/* Transverse Stirrup Cage */}
+                    <rect x="58" y="53" width="104" height="224" fill="none" stroke="#94a3b8" strokeWidth="1.2" strokeDasharray="4,2" rx="4" />
+
+                    {/* Compression Steel (Asc) - 2 bars */}
+                    <circle cx="78" cy="75" r="7" fill="#dc2626" stroke="#3a2a1a" strokeWidth="1.2"/>
+                    <circle cx="142" cy="75" r="7" fill="#dc2626" stroke="#3a2a1a" strokeWidth="1.2"/>
+
+                    {/* Tension Steel (Ast) - 3 bars */}
+                    <circle cx="72" cy="255" r="8" fill="#dc2626" stroke="#3a2a1a" strokeWidth="1.2"/>
+                    <circle cx="110" cy="255" r="8" fill="#dc2626" stroke="#3a2a1a" strokeWidth="1.2"/>
+                    <circle cx="148" cy="255" r="8" fill="#dc2626" stroke="#3a2a1a" strokeWidth="1.2"/>
+
+                    {/* Neutral Axis across section */}
+                    <line x1="42" y1="155" x2="178" y2="155" stroke="#16a34a" strokeWidth="1.8" strokeDasharray="6,3"/>
+                    <text x="184" y="159" fontSize="9.5" fill="#16a34a" fontWeight="bold">N.A.</text>
+
+                    {/* Dimensions for section */}
+                    {/* Width b */}
+                    <line x1="50" y1="300" x2="170" y2="300" stroke="#3a2a1a" strokeWidth="1" markerStart="url(#arr-dark-rev)" markerEnd="url(#arr-dark)"/>
+                    <text x="110" y="315" textAnchor="middle" fontSize="10" fill="#3a2a1a" fontWeight="bold">b</text>
+
+                    {/* d' (cover to Asc) */}
+                    <line x1="28" y1="45" x2="28" y2="75" stroke="#3a2a1a" strokeWidth="1" markerStart="url(#arr-dark-rev)" markerEnd="url(#arr-dark)"/>
+                    <text x="20" y="64" textAnchor="end" fontSize="9.5" fill="#3a2a1a" fontWeight="bold">d'</text>
+
+                    {/* xu (Neutral axis depth) */}
+                    <line x1="38" y1="45" x2="38" y2="155" stroke="#16a34a" strokeWidth="1" markerStart="url(#arr-dark-rev)" markerEnd="url(#arr-dark)"/>
+                    <text x="24" y="115" textAnchor="end" fontSize="9.5" fill="#16a34a" fontWeight="bold">xu</text>
+
+                    {/* d (Effective depth) */}
+                    <line x1="185" y1="45" x2="185" y2="255" stroke="#3a2a1a" strokeWidth="1" markerStart="url(#arr-dark-rev)" markerEnd="url(#arr-dark)"/>
+                    <text x="193" y="155" fontSize="10" fill="#3a2a1a" fontWeight="bold">d</text>
+
+                    {/* D (Overall depth) */}
+                    <line x1="205" y1="45" x2="205" y2="285" stroke="#64748b" strokeWidth="1" markerStart="url(#arr-dark-rev)" markerEnd="url(#arr-dark)"/>
+                    <text x="213" y="170" fontSize="9.5" fill="#64748b" fontWeight="bold">D</text>
+
+                    {/* Bar Callouts */}
+                    <line x1="142" y1="75" x2="185" y2="92" stroke="#dc2626" strokeWidth="1"/>
+                    <text x="188" y="96" fontSize="9" fill="#dc2626" fontWeight="bold">Asc (Comp. Steel)</text>
+
+                    <line x1="148" y1="255" x2="185" y2="238" stroke="#dc2626" strokeWidth="1"/>
+                    <text x="188" y="241" fontSize="9" fill="#dc2626" fontWeight="bold">Ast = Ast1 + Ast2</text>
+
+
+                    {/* ===================== PART 2: STRAIN DIAGRAM ===================== */}
+                    {/* Vertical zero line */}
+                    <line x1="340" y1="45" x2="340" y2="285" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3,3"/>
+                    
+                    {/* Neutral axis projection line */}
+                    <line x1="178" y1="155" x2="390" y2="155" stroke="#16a34a" strokeWidth="1" strokeDasharray="4,2"/>
+                    <line x1="390" y1="155" x2="520" y2="155" stroke="#16a34a" strokeWidth="1" strokeDasharray="4,2"/>
+
+                    {/* Strain triangle: Top compression */}
+                    <polygon points="340,45 420,45 340,155" fill="#bfdbfe" fillOpacity="0.6"/>
+                    <line x1="340" y1="45" x2="420" y2="45" stroke="#1d4ed8" strokeWidth="1.8"/>
+                    <line x1="420" y1="45" x2="340" y2="155" stroke="#1d4ed8" strokeWidth="2"/>
+
+                    {/* Strain triangle: Bottom tension */}
+                    <polygon points="340,155 340,255 240,255" fill="#fecaca" fillOpacity="0.5"/>
+                    <line x1="340" y1="155" x2="240" y2="255" stroke="#dc2626" strokeWidth="2"/>
+                    <line x1="340" y1="255" x2="240" y2="255" stroke="#dc2626" strokeWidth="1.8"/>
+
+                    {/* Strain labels */}
+                    {/* Extreme concrete compression strain */}
+                    <text x="425" y="49" fontSize="10" fill="#1d4ed8" fontWeight="bold">εcu = 0.0035</text>
+                    <text x="425" y="62" fontSize="8" fill="#64748b">(Max concrete strain)</text>
+
+                    {/* Strain at Asc level d' */}
+                    <line x1="340" y1="75" x2="398" y2="75" stroke="#0d9488" strokeWidth="1.5" strokeDasharray="3,2"/>
+                    <circle cx="398" cy="75" r="3.5" fill="#0d9488"/>
+                    <text x="404" y="78" fontSize="9.5" fill="#0d9488" fontWeight="bold">εsc = 0.0035 [1 - (d'/xu)]</text>
+                    <text x="404" y="90" fontSize="8" fill="#64748b">(Strain in comp. steel)</text>
+
+                    {/* Zero strain at NA */}
+                    <circle cx="340" cy="155" r="3" fill="#16a34a"/>
+                    <text x="312" y="159" fontSize="8.5" fill="#16a34a" fontWeight="bold">ε = 0</text>
+
+                    {/* Tension steel strain at d */}
+                    <circle cx="240" cy="255" r="3.5" fill="#dc2626"/>
+                    <text x="235" y="270" textAnchor="end" fontSize="9.5" fill="#dc2626" fontWeight="bold">εst ≥ (0.87 fy / Es) + 0.002</text>
+                    <text x="235" y="282" textAnchor="end" fontSize="8" fill="#64748b">(Tension steel yields)</text>
+
+
+                    {/* ===================== PART 3: STRESS BLOCK & FORCES ===================== */}
+                    {/* Vertical reference line */}
+                    <line x1="530" y1="45" x2="530" y2="285" stroke="#94a3b8" strokeWidth="1"/>
+
+                    {/* Stress Block Geometry: Top Rectangular (3/7 xu = 47px) + Bottom Parabolic (4/7 xu = 63px) */}
+                    {/* NA is at y=155. Top is at y=45. xu = 110. 3/7 xu = 47.1 -> y=92.1. 4/7 xu = 62.9 -> y=155 */}
+                    <path 
+                      d="M 530,45 L 630,45 L 630,92 Q 630,135 530,155 Z" 
+                      fill="#93c5fd" 
+                      fillOpacity="0.4" 
+                      stroke="#1d4ed8" 
+                      strokeWidth="1.8"
+                    />
+
+                    {/* Annotate 0.446 fck */}
+                    <text x="635" y="49" fontSize="9.5" fill="#1d4ed8" fontWeight="bold">0.446 fck</text>
+                    <text x="635" y="60" fontSize="7.5" fill="#64748b">(Design concrete stress)</text>
+
+                    {/* Breakdown depths: 3/7 xu & 4/7 xu */}
+                    <line x1="640" y1="45" x2="640" y2="92" stroke="#64748b" strokeWidth="0.8" markerStart="url(#arr-dark-rev)" markerEnd="url(#arr-dark)"/>
+                    <text x="645" y="72" fontSize="8" fill="#64748b">3/7 xu (Rect.)</text>
+                    
+                    <line x1="640" y1="92" x2="640" y2="155" stroke="#64748b" strokeWidth="0.8" markerStart="url(#arr-dark-rev)" markerEnd="url(#arr-dark)"/>
+                    <text x="645" y="128" fontSize="8" fill="#64748b">4/7 xu (Parab.)</text>
+
+                    {/* Concrete Resultant Force Cc */}
+                    {/* Acts at 0.42 xu = 46.2px from top -> y = 45 + 46.2 = 91.2 */}
+                    <line x1="540" y1="91" x2="720" y2="91" stroke="#1d4ed8" strokeWidth="2.2" markerEnd="url(#arr-blue)"/>
+                    <text x="726" y="95" fontSize="10" fill="#1d4ed8" fontWeight="bold">Cc = 0.36 fck b xu</text>
+                    
+                    {/* Dimension: 0.42 xu from top */}
+                    <line x1="515" y1="45" x2="515" y2="91" stroke="#1d4ed8" strokeWidth="0.8" markerStart="url(#arr-dark-rev)" markerEnd="url(#arr-dark)"/>
+                    <text x="510" y="70" textAnchor="end" fontSize="8" fill="#1d4ed8" fontWeight="bold">0.42 xu</text>
+
+                    {/* Steel Resultant Compressive Force Cs */}
+                    {/* Acts at d' -> y = 75 */}
+                    <line x1="540" y1="75" x2="700" y2="75" stroke="#0d9488" strokeWidth="2.2" markerEnd="url(#arr-teal)"/>
+                    <text x="706" y="79" fontSize="10" fill="#0d9488" fontWeight="bold">Cs = (fsc - fcc) Asc</text>
+                    <text x="706" y="89" fontSize="7.5" fill="#64748b">[where fcc = 0.446 fck]</text>
+
+                    {/* Tension Resultant Force T */}
+                    {/* Acts at d -> y = 255 */}
+                    <line x1="540" y1="255" x2="720" y2="255" stroke="#dc2626" strokeWidth="2.2" markerEnd="url(#arr-red)"/>
+                    <text x="726" y="259" fontSize="10" fill="#dc2626" fontWeight="bold">T = 0.87 fy Ast</text>
+                    <text x="726" y="270" fontSize="7.5" fill="#64748b">(T1 + T2 = 0.87 fy Ast1 + 0.87 fy Ast2)</text>
+
+                    {/* Lever Arms Lines */}
+                    {/* Lever arm z1 = d - 0.42 xu between Cc and T */}
+                    <line x1="770" y1="91" x2="770" y2="255" stroke="#1d4ed8" strokeWidth="1" strokeDasharray="3,2" markerStart="url(#arr-dark-rev)" markerEnd="url(#arr-dark)"/>
+                    <text x="778" y="176" fontSize="9" fill="#1d4ed8" fontWeight="bold">z1 = d - 0.42 xu</text>
+
+                    {/* Lever arm z2 = d - d' between Cs and T */}
+                    <line x1="835" y1="75" x2="835" y2="255" stroke="#0d9488" strokeWidth="1" strokeDasharray="3,2" markerStart="url(#arr-dark-rev)" markerEnd="url(#arr-dark)"/>
+                    <text x="840" y="165" fontSize="8.5" fill="#0d9488" fontWeight="bold">z2 = (d - d')</text>
+                  </svg>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-[10px] text-[#5a4030]">
+                  <div className="p-3 bg-blue-50/70 border border-blue-200 rounded-xl">
+                    <span className="font-bold text-blue-900 block mb-1">Concrete Compression (Cc)</span>
+                    <p className="leading-relaxed">
+                      Resultant of parabolic-rectangular stress block: <InlineMath math="C_c = 0.36 f_{ck} b x_u" /> acting at distance <InlineMath math="\bar{x} = 0.42 x_u" /> from extreme top fiber.
+                    </p>
+                  </div>
+                  <div className="p-3 bg-teal-50/70 border border-teal-200 rounded-xl">
+                    <span className="font-bold text-teal-900 block mb-1">Steel Compression (Cs)</span>
+                    <p className="leading-relaxed">
+                      Net steel force deducting concrete displaced: <InlineMath math="C_s = (f_{sc} - f_{cc}) A_{sc}" />, where <InlineMath math="f_{cc} = 0.446 f_{ck}" />. Acts at level <InlineMath math="d'" />.
+                    </p>
+                  </div>
+                  <div className="p-3 bg-red-50/70 border border-red-200 rounded-xl">
+                    <span className="font-bold text-red-900 block mb-1">Total Tension (T)</span>
+                    <p className="leading-relaxed">
+                      Total yield tension capacity: <InlineMath math="T = 0.87 f_y A_{st} = T_1 + T_2" /> where <InlineMath math="T_1" /> balances concrete and <InlineMath math="T_2" /> balances compression steel.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* SECTION 3: PRINCIPLE OF SUPERPOSITION / DECOMPOSITION */}
+              <div id="doubly-superposition" className="p-5 bg-white border border-[#cdc0aa] rounded-2xl shadow-sm space-y-4">
+                <div className="flex items-center gap-2 border-b border-[#e8ded0] pb-2">
+                  <Scale className="w-4 h-4 text-[#7a4820]" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#7a4820]">
+                    3. Principle of Superposition: Decomposition into Two Resisting Couples
+                  </h4>
+                </div>
+
+                <p className="text-[11px] text-[#4a3525] leading-relaxed">
+                  IS 456 Annex G (Clause G-1.2) conceptualizes a doubly reinforced beam as <strong>two equivalent beams acting in parallel</strong> sharing the identical curvature:
+                </p>
+
+                {/* SUPERPOSITION VISUAL DIAGRAM */}
+                <div className="bg-[#faf7f2] border border-[#d8cebb] rounded-xl p-4">
+                  <div className="grid grid-cols-1 md:grid-cols-5 gap-3 items-center text-center">
+                    {/* Beam 1 */}
+                    <div className="md:col-span-2 p-3 bg-white border border-blue-200 rounded-xl shadow-xs">
+                      <span className="px-2 py-0.5 bg-blue-100 text-blue-900 rounded text-[9px] font-bold uppercase">Section 1 (Balanced Singly Beam)</span>
+                      <div className="my-2 flex justify-center">
+                        <svg viewBox="0 0 100 120" className="w-20 h-24">
+                          <rect x="15" y="10" width="70" height="100" fill="#f0ebe0" stroke="#3a2a1a" strokeWidth="1.2"/>
+                          <rect x="15" y="10" width="70" height="45" fill="#bfdbfe" fillOpacity="0.7"/>
+                          <line x1="12" y1="55" x2="88" y2="55" stroke="#16a34a" strokeWidth="1.2" strokeDasharray="3,2"/>
+                          <circle cx="35" cy="95" r="4.5" fill="#dc2626"/>
+                          <circle cx="65" cy="95" r="4.5" fill="#dc2626"/>
+                        </svg>
+                      </div>
+                      <p className="text-[10px] font-bold text-blue-900">Concrete Cc + Tension Steel Ast1</p>
+                      <div className="text-[9px] text-blue-800 font-mono mt-1 bg-blue-50/80 p-1 rounded">
+                        Mu,lim = 0.36 fck b xu,max (d - 0.42 xu,max)
                       </div>
                     </div>
 
-                    <div className="mt-2 text-[9px] space-y-1.5 px-1 bg-gray-50/50 p-2 rounded-lg">
-                       <p className="flex justify-between opacity-80 border-b border-gray-100 pb-1 italic">
-                         <span>*τbd increases by 60% for deformed bars</span>
-                       </p>
-                       <p className="flex items-start gap-2 text-[#3a2a1a]">
-                         <span className="text-red-500 font-bold">•</span>
-                         <span><strong>Min Stirrup:</strong> <InlineMath math="\frac{A_{sv}}{bs_v} \ge \frac{0.4}{0.87 f_y}" /></span>
-                       </p>
-                       <p className="flex items-start gap-2 text-[#3a2a1a]">
-                         <span className="text-blue-500 font-bold">•</span>
-                         <span><strong>Anchorage:</strong> U-Hook = 16φ, 90° Bend = 8φ</span>
-                       </p>
+                    {/* PLUS SIGN */}
+                    <div className="md:col-span-1 flex flex-col items-center justify-center py-2">
+                      <span className="w-8 h-8 rounded-full bg-amber-200 text-amber-900 font-bold text-lg flex items-center justify-center shadow-xs">
+                        +
+                      </span>
+                      <span className="text-[9px] font-bold text-amber-800 uppercase mt-1">Superposition</span>
+                    </div>
+
+                    {/* Beam 2 */}
+                    <div className="md:col-span-2 p-3 bg-white border border-teal-200 rounded-xl shadow-xs">
+                      <span className="px-2 py-0.5 bg-teal-100 text-teal-900 rounded text-[9px] font-bold uppercase">Section 2 (Steel Couple)</span>
+                      <div className="my-2 flex justify-center">
+                        <svg viewBox="0 0 100 120" className="w-20 h-24">
+                          <rect x="15" y="10" width="70" height="100" fill="#f0ebe0" stroke="#3a2a1a" strokeWidth="1.2" strokeDasharray="2,2"/>
+                          <circle cx="35" cy="25" r="4.5" fill="#0d9488"/>
+                          <circle cx="65" cy="25" r="4.5" fill="#0d9488"/>
+                          <circle cx="35" cy="95" r="4.5" fill="#dc2626"/>
+                          <circle cx="65" cy="95" r="4.5" fill="#dc2626"/>
+                          <line x1="88" y1="25" x2="88" y2="95" stroke="#0d9488" strokeWidth="1" strokeDasharray="2,2"/>
+                        </svg>
+                      </div>
+                      <p className="text-[10px] font-bold text-teal-900">Compression Asc + Tension Ast2</p>
+                      <div className="text-[9px] text-teal-800 font-mono mt-1 bg-teal-50/80 p-1 rounded">
+                        Mu2 = (fsc - fcc) Asc (d - d')
+                      </div>
                     </div>
                   </div>
-               </div>
-             </motion.div>
+
+                  <div className="mt-3 p-3 bg-amber-50/70 border border-amber-200 rounded-xl text-center">
+                    <span className="text-[11px] font-bold text-[#7a4820]">Total Factored Moment Capacity:</span>
+                    <div className="text-[12px] font-bold font-mono text-[#3a2a1a] mt-0.5">
+                      <InlineMath math="M_u = M_{u,\text{lim}} + M_{u2} = M_{u,\text{lim}} + (f_{sc} - f_{cc}) A_{sc} (d - d')" />
+                    </div>
+                    <div className="text-[10px] text-[#7a5a30] mt-1 font-mono">
+                      <InlineMath math="A_{st} = A_{st1} + A_{st2} = \frac{M_{u,\text{lim}}}{0.87 f_y (d - 0.42 x_{u,\text{max}})} + \frac{(f_{sc} - f_{cc}) A_{sc}}{0.87 f_y}" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* SECTION 4: GOVERNING EQUATIONS & DERIVATIONS */}
+              <div id="doubly-equations" className="p-5 bg-white border border-[#cdc0aa] rounded-2xl shadow-sm space-y-4">
+                <div className="flex items-center gap-2 border-b border-[#e8ded0] pb-2">
+                  <Ruler className="w-4 h-4 text-[#7a4820]" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#7a4820]">
+                    4. Complete Derivations & Governing Equations (IS 456 Annex G)
+                  </h4>
+                </div>
+
+                <div className="space-y-4 text-[11px] text-[#4a3525]">
+                  {/* Derivation 1 */}
+                  <div className="p-4 bg-[#fbf9f5] border border-[#e2d7c5] rounded-xl space-y-2">
+                    <h5 className="font-bold text-[#7a4820] text-xs flex items-center gap-2">
+                      <span className="w-4 h-4 rounded-full bg-[#7a4820] text-white flex items-center justify-center text-[9px]">A</span>
+                      Strain in Compression Steel (<InlineMath math="\varepsilon_{sc}" />)
+                    </h5>
+                    <p>
+                      From the linear strain diagram (plane sections remain plane), by similarity of triangles:
+                    </p>
+                    <div className="bg-white p-2.5 rounded-lg border border-[#d8cebb] text-center overflow-x-auto">
+                      <BlockMath math="\frac{\varepsilon_{sc}}{x_u - d'} = \frac{\varepsilon_{cu}}{x_u} = \frac{0.0035}{x_u}" />
+                      <div className="mt-1 font-bold text-teal-800">
+                        <BlockMath math="\varepsilon_{sc} = 0.0035 \left(1 - \frac{d'}{x_u}\right)" />
+                      </div>
+                    </div>
+                    <p className="text-[10px] text-[#7a5a30] italic">
+                      Notice: As <InlineMath math="d'/x_u" /> increases, strain in compression steel decreases. At <InlineMath math="x_u = x_{u,\text{max}}" />, <InlineMath math="\varepsilon_{sc}" /> is determined directly from the ratio <InlineMath math="d'/d" />.
+                    </p>
+                  </div>
+
+                  {/* Derivation 2 */}
+                  <div className="p-4 bg-[#fbf9f5] border border-[#e2d7c5] rounded-xl space-y-2">
+                    <h5 className="font-bold text-[#7a4820] text-xs flex items-center gap-2">
+                      <span className="w-4 h-4 rounded-full bg-[#7a4820] text-white flex items-center justify-center text-[9px]">B</span>
+                      Equilibrium of Internal Forces (<InlineMath math="C = T" />) & Neutral Axis Depth (<InlineMath math="x_u" />)
+                    </h5>
+                    <p>
+                      Equating total internal compressive forces to total internal tensile force:
+                    </p>
+                    <div className="bg-white p-2.5 rounded-lg border border-[#d8cebb] text-center overflow-x-auto">
+                      <BlockMath math="C_c + C_s = T" />
+                      <BlockMath math="0.36 f_{ck} b x_u + (f_{sc} - f_{cc}) A_{sc} = 0.87 f_y A_{st}" />
+                      <div className="mt-1 font-bold text-blue-900">
+                        <BlockMath math="x_u = \frac{0.87 f_y A_{st} - (f_{sc} - f_{cc}) A_{sc}}{0.36 f_{ck} b}" />
+                      </div>
+                    </div>
+                    <p className="text-[10px] text-[#7a5a30]">
+                      Where <InlineMath math="f_{cc} = 0.446 f_{ck}" /> accounts for the concrete area replaced by compression steel bars. In approximate manual designs, <InlineMath math="f_{cc}" /> is occasionally neglected if <InlineMath math="f_{sc} \gg f_{cc}" />.
+                    </p>
+                  </div>
+
+                  {/* Limiting Depth Table */}
+                  <div className="p-4 bg-[#fbf9f5] border border-[#e2d7c5] rounded-xl space-y-2">
+                    <h5 className="font-bold text-[#7a4820] text-xs flex items-center gap-2">
+                      <span className="w-4 h-4 rounded-full bg-[#7a4820] text-white flex items-center justify-center text-[9px]">C</span>
+                      Limiting Neutral Axis Depth (<InlineMath math="x_{u,\text{max}}" />) & Limiting Moment (<InlineMath math="M_{u,\text{lim}}" />)
+                    </h5>
+                    <p>
+                      The maximum permissible depth of the neutral axis is identical to that of a singly reinforced beam, depending exclusively on the yield strength of the steel grade:
+                    </p>
+                    <div className="bg-white p-2.5 rounded-lg border border-[#d8cebb] text-center overflow-x-auto">
+                      <BlockMath math="x_{u,\text{max}} = \left(\frac{700}{1100 + 0.87 f_y}\right) d" />
+                    </div>
+
+                    <div className="overflow-x-auto mt-2">
+                      <table className="w-full text-center text-[10px] border border-[#d0c0a0] bg-white rounded-lg">
+                        <thead className="bg-[#e8ded0] text-[#4a321e] font-bold">
+                          <tr>
+                            <th className="p-1.5 border border-[#d0c0a0]">Steel Grade</th>
+                            <th className="p-1.5 border border-[#d0c0a0]">Yield Strength (<InlineMath math="f_y" />)</th>
+                            <th className="p-1.5 border border-[#d0c0a0]"><InlineMath math="x_{u,\text{max}} / d" /></th>
+                            <th className="p-1.5 border border-[#d0c0a0]"><InlineMath math="M_{u,\text{lim}}" /> Formula</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr className="border-t border-[#e2d7c5]">
+                            <td className="p-1.5 font-bold">Fe 250</td>
+                            <td className="p-1.5">250 MPa</td>
+                            <td className="p-1.5 font-mono font-bold text-blue-900">0.53 d</td>
+                            <td className="p-1.5 font-mono"><InlineMath math="0.148 f_{ck} b d^2" /></td>
+                          </tr>
+                          <tr className="border-t border-[#e2d7c5] bg-[#faf6f0]">
+                            <td className="p-1.5 font-bold">Fe 415</td>
+                            <td className="p-1.5">415 MPa</td>
+                            <td className="p-1.5 font-mono font-bold text-blue-900">0.48 d</td>
+                            <td className="p-1.5 font-mono"><InlineMath math="0.138 f_{ck} b d^2" /></td>
+                          </tr>
+                          <tr className="border-t border-[#e2d7c5]">
+                            <td className="p-1.5 font-bold">Fe 500</td>
+                            <td className="p-1.5">500 MPa</td>
+                            <td className="p-1.5 font-mono font-bold text-blue-900">0.46 d</td>
+                            <td className="p-1.5 font-mono"><InlineMath math="0.133 f_{ck} b d^2" /></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* SECTION 5: SP:16 TABLE F & STEP-BY-STEP DESIGN ALGORITHM */}
+              <div id="doubly-table-f" className="p-5 bg-white border border-[#cdc0aa] rounded-2xl shadow-sm space-y-4">
+                <div className="flex items-center gap-2 border-b border-[#e8ded0] pb-2">
+                  <Cpu className="w-4 h-4 text-[#7a4820]" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#7a4820]">
+                    5. Stress in Compression Steel (<InlineMath math="f_{sc}" />) — SP:16 Table F & Design Algorithm
+                  </h4>
+                </div>
+
+                <p className="text-[11px] text-[#4a3525] leading-relaxed">
+                  For <strong>Mild Steel (Fe 250)</strong>, yield strain is <InlineMath math="\varepsilon_y = 250/(1.15 \times 2\times 10^5) = 0.00109" />. In all standard sections, <InlineMath math="\varepsilon_{sc} > 0.00109" />, so compression steel yields fully:
+                  <br />
+                  <span className="font-bold text-emerald-800">Fe 250: <InlineMath math="f_{sc} = 0.87 f_y = 217.5\text{ N/mm}^2" /></span>.
+                  <br />
+                  For <strong>HYSD Bars (Fe 415 & Fe 500)</strong>, there is no definite yield point. Stress is interpolated based on the effective cover ratio <InlineMath math="d'/d" /> from SP:16 Table F:
+                </p>
+
+                {/* TABLE F */}
+                <div className="overflow-x-auto">
+                  <table className="w-full text-center text-[10px] border border-[#d0c0a0] bg-white rounded-lg shadow-xs">
+                    <thead className="bg-[#4a321e] text-white font-bold">
+                      <tr>
+                        <th className="p-2 border border-[#6b523e]">Steel Grade</th>
+                        <th className="p-2 border border-[#6b523e]"><InlineMath math="d'/d = 0.05" /></th>
+                        <th className="p-2 border border-[#6b523e]"><InlineMath math="d'/d = 0.10" /></th>
+                        <th className="p-2 border border-[#6b523e]"><InlineMath math="d'/d = 0.15" /></th>
+                        <th className="p-2 border border-[#6b523e]"><InlineMath math="d'/d = 0.20" /></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr className="border-t border-[#d8cebb]">
+                        <td className="p-2 font-bold bg-[#faf6f0]">Fe 250 (<InlineMath math="f_{sc}" /> in MPa)</td>
+                        <td className="p-2 font-mono">217.5</td>
+                        <td className="p-2 font-mono">217.5</td>
+                        <td className="p-2 font-mono">217.5</td>
+                        <td className="p-2 font-mono">217.5</td>
+                      </tr>
+                      <tr className="border-t border-[#d8cebb] bg-blue-50/40">
+                        <td className="p-2 font-bold text-blue-900">Fe 415 (<InlineMath math="f_{sc}" /> in MPa)</td>
+                        <td className="p-2 font-mono font-bold text-blue-800">355</td>
+                        <td className="p-2 font-mono font-bold text-blue-800">353</td>
+                        <td className="p-2 font-mono font-bold text-blue-800">342</td>
+                        <td className="p-2 font-mono font-bold text-blue-800">329</td>
+                      </tr>
+                      <tr className="border-t border-[#d8cebb]">
+                        <td className="p-2 font-bold text-purple-900 bg-[#faf6f0]">Fe 500 (<InlineMath math="f_{sc}" /> in MPa)</td>
+                        <td className="p-2 font-mono font-bold text-purple-800">412</td>
+                        <td className="p-2 font-mono font-bold text-purple-800">397</td>
+                        <td className="p-2 font-mono font-bold text-purple-800">375</td>
+                        <td className="p-2 font-mono font-bold text-purple-800">355</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Step-by-Step Design Workflow */}
+                <div className="space-y-2 pt-2">
+                  <h5 className="font-bold text-[#7a4820] text-xs uppercase tracking-wide">
+                    Design Algorithm (Given b, D, d, d', fck, fy, and Factored Moment Mu):
+                  </h5>
+                  <div className="space-y-1.5">
+                    {[
+                      { step: 'Step 1', title: 'Compute Limiting Moment (Mu,lim)', formula: 'M_{u,\\text{lim}} = Q \\cdot f_{ck} \\cdot b \\cdot d^2' },
+                      { step: 'Step 2', title: 'Compare Mu with Mu,lim', formula: '\\text{If } M_u > M_{u,\\text{lim}} \\implies \\text{Doubly Reinforced. Excess Moment } M_{u2} = M_u - M_{u,\\text{lim}}' },
+                      { step: 'Step 3', title: 'Calculate Tension Steel for Balanced Singly Beam (Ast1)', formula: 'A_{st1} = \\frac{M_{u,\\text{lim}}}{0.87 f_y (d - 0.42 x_{u,\\text{max}})}' },
+                      { step: 'Step 4', title: 'Determine fsc from Table F and Compute Asc', formula: 'A_{sc} = \\frac{M_{u2}}{(f_{sc} - 0.446 f_{ck})(d - d\')}' },
+                      { step: 'Step 5', title: 'Calculate Additional Tension Steel (Ast2)', formula: 'A_{st2} = \\frac{(f_{sc} - 0.446 f_{ck}) A_{sc}}{0.87 f_y} = \\frac{M_{u2}}{0.87 f_y (d - d\')}' },
+                      { step: 'Step 6', title: 'Total Longitudinal Tension Reinforcement (Ast)', formula: 'A_{st} = A_{st1} + A_{st2}' },
+                      { step: 'Step 7', title: 'Mandatory Codal Reinforcement Checks', formula: 'A_{st,\\text{min}} = \\frac{0.85 b d}{f_y}, \\quad A_{st,\\text{max}} \\le 0.04 b D, \\quad A_{sc,\\text{max}} \\le 0.04 b D' },
+                    ].map((st, i) => (
+                      <div key={i} className="p-2.5 bg-[#fbf9f5] border border-[#e2d7c5] rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="px-2 py-0.5 bg-[#3a2a1a] text-white rounded text-[9px] font-bold">{st.step}</span>
+                          <span className="text-[11px] font-bold text-[#3a2a1a]">{st.title}</span>
+                        </div>
+                        <span className="text-[10px] font-mono bg-white px-2 py-1 rounded border border-[#d8cebb] text-[#7a4820]">
+                          <InlineMath math={st.formula} />
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* SECTION 6: DETAILING & LATERAL STIRRUPS (IS 456 Cl. 26.5.3.1) */}
+              <div id="doubly-detailing" className="p-5 bg-white border border-[#cdc0aa] rounded-2xl shadow-sm space-y-4">
+                <div className="flex items-center gap-2 border-b border-[#e8ded0] pb-2">
+                  <ShieldCheck className="w-4 h-4 text-[#7a4820]" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#7a4820]">
+                    6. Critical Detailing: Lateral Restraint Against Compression Steel Buckling
+                  </h4>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                  <div className="md:col-span-2 text-[11px] text-[#4a3525] space-y-2.5">
+                    <p className="leading-relaxed">
+                      <strong>IS 456:2000 Clause 26.5.3.1</strong> states that whenever longitudinal bars are subjected to compression (as in doubly reinforced beams or columns), they behave like slender miniature struts and <strong>tend to buckle prematurely outwards</strong> through the concrete cover.
+                    </p>
+                    <div className="p-3 bg-amber-50/80 border border-amber-300 rounded-xl space-y-1.5">
+                      <h5 className="font-bold text-[#7a4820] text-xs flex items-center gap-1.5">
+                        <AlertTriangle className="w-3.5 h-3.5 text-amber-700" />
+                        Mandatory IS 456 Transverse Link Rules:
+                      </h5>
+                      <ul className="space-y-1 text-[10px] list-disc list-inside text-[#6b523e]">
+                        <li>
+                          <strong>Maximum Stirrup Pitch (Spacing <InlineMath math="s" />):</strong> Must not exceed the least of:
+                          <br />
+                          <span className="font-mono font-bold text-[#3a2a1a] pl-4">
+                            <InlineMath math="s \le \min\left(d, \; 16\phi_{\text{min,long}}, \; 300\text{ mm}\right)" />
+                          </span>
+                        </li>
+                        <li>
+                          <strong>Minimum Stirrup Diameter (<InlineMath math="\phi_{\text{tie}}" />):</strong> Must not be less than:
+                          <br />
+                          <span className="font-mono font-bold text-[#3a2a1a] pl-4">
+                            <InlineMath math="\phi_{\text{tie}} \ge \max\left(\frac{1}{4}\phi_{\text{max,long}}, \; 6\text{ mm}\right)" />
+                          </span>
+                        </li>
+                        <li>
+                          <strong>Hook Anchorage:</strong> Stirrups enclosing compression steel must be terminated with <InlineMath math="135^\circ" /> seismic bends with minimum extension of <InlineMath math="10\phi_{\text{tie}}" /> (or 75 mm) to prevent the cage opening under spalling.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  {/* Detailing Diagram */}
+                  <div className="p-3 bg-[#faf7f2] border border-[#d8cebb] rounded-xl flex flex-col items-center">
+                    <span className="text-[9px] font-bold text-[#7a4820] mb-2 uppercase">Stirrup Tie Enclosure</span>
+                    <svg viewBox="0 0 160 180" className="w-36 h-40 bg-white rounded border border-[#d8cebb]">
+                      {/* Concrete section */}
+                      <rect x="20" y="15" width="120" height="150" fill="#f5f0e8" stroke="#3a2a1a" strokeWidth="1.5" rx="3"/>
+                      {/* Closed stirrup with 135 deg hooks */}
+                      <rect x="30" y="25" width="100" height="130" fill="none" stroke="#2563eb" strokeWidth="2" rx="4"/>
+                      <path d="M 30,35 L 45,45" stroke="#2563eb" strokeWidth="2"/>
+                      <path d="M 40,25 L 50,40" stroke="#2563eb" strokeWidth="2"/>
+                      
+                      {/* Top compression bars held in corner */}
+                      <circle cx="42" cy="37" r="6" fill="#0d9488" stroke="#3a2a1a" strokeWidth="1"/>
+                      <circle cx="118" cy="37" r="6" fill="#0d9488" stroke="#3a2a1a" strokeWidth="1"/>
+                      
+                      {/* Bottom tension bars */}
+                      <circle cx="42" cy="143" r="7" fill="#dc2626" stroke="#3a2a1a" strokeWidth="1"/>
+                      <circle cx="80" cy="143" r="7" fill="#dc2626" stroke="#3a2a1a" strokeWidth="1"/>
+                      <circle cx="118" cy="143" r="7" fill="#dc2626" stroke="#3a2a1a" strokeWidth="1"/>
+
+                      <text x="80" y="32" textAnchor="middle" fontSize="7.5" fill="#0d9488" fontWeight="bold">Asc (Restrained)</text>
+                      <text x="80" y="167" textAnchor="middle" fontSize="7.5" fill="#dc2626" fontWeight="bold">Ast (Tension)</text>
+                    </svg>
+                    <span className="text-[8px] text-[#8a725e] mt-1 text-center italic">135° hooked links prevent outward buckling</span>
+                  </div>
+                </div>
+              </div>
+
+
+
+            </motion.div>
           )}
+
+          {activeTab === 'flanged' && (
+            <motion.div
+              key="flanged"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+            >
+              <FlangedBeamSection />
+            </motion.div>
+          )}
+
         </AnimatePresence>
       </div>
     </div>

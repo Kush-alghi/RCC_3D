@@ -1,0 +1,125 @@
+<svg width="1810" height="1319" viewBox="0 0 1810 1319" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1810" height="1319" fill="#0f1115"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#7d8494" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arrow_d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#e0a13b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arrow_r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#e24b4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<path d="M 930.0 86 L 930.0 128.0 L 310.0 128.0 L 310.0 170" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 930.0 86 L 930.0 128.0 L 1530.0 128.0 L 1530.0 170" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 310.0 216 L 310.0 243.0 L 310.0 243.0 L 310.0 270" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 310.0 352 L 310.0 386.0 L 310.0 386.0 L 310.0 420" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 310.0 466 L 310.0 503.0 L 160.0 503.0 L 160.0 540" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 310.0 466 L 310.0 503.0 L 640.0 503.0 L 640.0 540" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 160.0 586 L 160.0 603.0 L 160.0 603.0 L 160.0 620" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 160.0 666 L 160.0 683.0 L 160.0 683.0 L 160.0 700" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 640.0 604 L 640.0 622.0 L 640.0 622.0 L 640.0 640" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 640.0 686 L 640.0 713.0 L 480.0 713.0 L 480.0 740" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 640.0 686 L 640.0 713.0 L 840.0 713.0 L 840.0 740" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 480.0 786 L 480.0 805.5 L 640.0 805.5 L 640.0 825" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 840.0 786 L 840.0 805.5 L 640.0 805.5 L 640.0 825" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 640.0 871 L 640.0 893.0 L 480.0 893.0 L 480.0 915" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 640.0 871 L 640.0 893.0 L 840.0 893.0 L 840.0 915" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 840.0 961 L 840.0 978.0 L 840.0 978.0 L 840.0 995" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 840.0 1041 L 840.0 1058.0 L 840.0 1058.0 L 840.0 1075" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 1530.0 216 L 1530.0 243.0 L 1480.0 243.0 L 1480.0 270" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 1480.0 352 L 1480.0 361.0 L 1480.0 361.0 L 1480.0 370" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 1480.0 470 L 1480.0 485.0 L 1480.0 485.0 L 1480.0 500" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 1480.0 564 L 1480.0 582.0 L 1480.0 582.0 L 1480.0 600" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 1480.0 664 L 1480.0 682.0 L 1480.0 682.0 L 1480.0 700" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 1480.0 746 L 1480.0 778.0 L 1260.0 778.0 L 1260.0 810" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 1480.0 746 L 1480.0 778.0 L 1620.0 778.0 L 1620.0 810" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 1260.0 928 L 1260.0 934.0 L 1260.0 934.0 L 1260.0 940" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<path d="M 1620.0 892 L 1620.0 916.0 L 1620.0 916.0 L 1620.0 940" fill="none" stroke="#7d8494" stroke-width="1.5"  marker-end="url(#arrow)"/>
+<line x1="160.0" y1="746" x2="160.0" y2="758.0" stroke="#7d8494" stroke-width="1.5"/>
+<line x1="150.0" y1="760.0" x2="170.0" y2="772.0" stroke="#e2664a" stroke-width="2"/>
+<line x1="150.0" y1="768.0" x2="170.0" y2="756.0" stroke="#e2664a" stroke-width="2"/>
+<path d="M 1260.0 986 L 1260.0 1031 L 1010 1031" fill="none" stroke="#e24b4a" stroke-width="1.6"/>
+<path d="M 1620.0 986 L 1620.0 1031 L 1010 1031" fill="none" stroke="#e24b4a" stroke-width="1.6"/>
+<path d="M 1010 1031 L 1010 938.0 L 980 938.0" fill="none" stroke="#e24b4a" stroke-width="1.6" marker-end="url(#arrow_r)"/>
+<rect x="700" y="40" width="460" height="46" rx="10" fill="#221b38" stroke="#5c4a9c" stroke-width="1.3"/>
+<text x="930.0" y="67.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#e3d9ff">Leff = K·l    |    SR = Leff / least dimension</text>
+<rect x="140" y="170" width="340" height="46" rx="10" fill="#132038" stroke="#3a5da8" stroke-width="1.3"/>
+<text x="310.0" y="197.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#cfe0ff">SR &lt; 12  (short column)</text>
+<rect x="1330" y="170" width="400" height="46" rx="10" fill="#2c2313" stroke="#8a6a24" stroke-width="1.3"/>
+<text x="1530.0" y="197.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#ffe6ad">SR ≥ 12  —  additional moments</text>
+<rect x="130" y="270" width="360" height="82" rx="10" fill="#2a2f3a" stroke="#454c5c" stroke-width="1.3"/>
+<text x="310.0" y="297.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#e7e9ee">e_per = 0.05 × lateral dimension</text>
+<text x="310.0" y="315.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#aab0bd">e_min = l/500 + D/30</text>
+<text x="310.0" y="333.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#aab0bd">e_actual = M / P</text>
+<rect x="160" y="420" width="300" height="46" rx="10" fill="#221b38" stroke="#5c4a9c" stroke-width="1.3"/>
+<text x="310.0" y="447.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#e3d9ff">Is e_per &gt; max(e_min, e_actual) ?</text>
+<rect x="40" y="540" width="240" height="46" rx="10" fill="#152614" stroke="#3f7a3f" stroke-width="1.3"/>
+<text x="160.0" y="567.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#c9f0c9">Axial column design</text>
+<rect x="40" y="620" width="240" height="46" rx="10" fill="#2a2f3a" stroke="#454c5c" stroke-width="1.3"/>
+<text x="160.0" y="647.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#e7e9ee">Pu = 0.4·fck·Ac + 0.67·fy·As</text>
+<rect x="40" y="700" width="240" height="46" rx="10" fill="#0f2b26" stroke="#2a7a63" stroke-width="1.3"/>
+<text x="160.0" y="727.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#c9f0e4">Steel requirement</text>
+<rect x="470" y="540" width="340" height="64" rx="10" fill="#2a2f3a" stroke="#454c5c" stroke-width="1.3"/>
+<text x="640.0" y="567.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#e7e9ee">If e_min &gt; e_actual: Md = P·e_min</text>
+<text x="640.0" y="585.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#aab0bd">Else: Md = M (given)</text>
+<rect x="480" y="640" width="320" height="46" rx="10" fill="#221b38" stroke="#5c4a9c" stroke-width="1.3"/>
+<text x="640.0" y="667.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#e3d9ff">e_per &lt; max(e_min, e_actual)</text>
+<rect x="340" y="740" width="280" height="46" rx="10" fill="#152614" stroke="#3f7a3f" stroke-width="1.3"/>
+<text x="480.0" y="767.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#c9f0c9">Uniaxial column design</text>
+<rect x="700" y="740" width="280" height="46" rx="10" fill="#152614" stroke="#3f7a3f" stroke-width="1.3"/>
+<text x="840.0" y="767.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#c9f0c9">Biaxial column design</text>
+<rect x="490" y="825" width="300" height="46" rx="10" fill="#132038" stroke="#3a5da8" stroke-width="1.3"/>
+<text x="640.0" y="852.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#cfe0ff">Assume % of reinforcement</text>
+<rect x="340" y="915" width="280" height="82" rx="10" fill="#2a2f3a" stroke="#454c5c" stroke-width="1.3"/>
+<text x="480.0" y="942.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#e7e9ee">Use chart: Pu/fck=?,</text>
+<text x="480.0" y="960.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#aab0bd">Pu/(fck·b·D),</text>
+<text x="480.0" y="978.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#aab0bd">Mu/(fck·b·D^2)=given</text>
+<rect x="700" y="915" width="280" height="46" rx="10" fill="#2a2f3a" stroke="#454c5c" stroke-width="1.3"/>
+<text x="840.0" y="942.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#e7e9ee">Use chart to find Mux1, Muy1</text>
+<rect x="700" y="995" width="280" height="46" rx="10" fill="#2a2f3a" stroke="#454c5c" stroke-width="1.3"/>
+<text x="840.0" y="1022.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#e7e9ee">Find alpha n</text>
+<rect x="700" y="1075" width="280" height="46" rx="10" fill="#2c1712" stroke="#8a4530" stroke-width="1.3"/>
+<text x="840.0" y="1102.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#ffd3c4">(Mux/Mux1)^an + (Muy/Muy1)^an ≤ 1</text>
+<rect x="1270" y="270" width="420" height="82" rx="10" fill="#2a2f3a" stroke="#454c5c" stroke-width="1.3"/>
+<text x="1480.0" y="297.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#e7e9ee">Max = (Pu·D/2000)·(lex/D)^2  if SRx&gt;12, else 0  —</text>
+<text x="1480.0" y="315.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#aab0bd">(x-direction)</text>
+<text x="1480.0" y="333.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#aab0bd">Similarly, compute May using ley/D for y-direction</text>
+<rect x="1270" y="370" width="420" height="100" rx="10" fill="#132038" stroke="#3a5da8" stroke-width="1.3"/>
+<text x="1480.0" y="397.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#cfe0ff">Assume p → find reduction factor k</text>
+<text x="1480.0" y="415.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#8fb3f2">k = (Puz - Pu)/(Puz - Pb)</text>
+<text x="1480.0" y="433.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#8fb3f2">Pb = k1 + k2·(b/fck)</text>
+<text x="1480.0" y="451.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#8fb3f2">Ref: IS 456:2000 — page 72</text>
+<rect x="1270" y="500" width="420" height="64" rx="10" fill="#2a2f3a" stroke="#454c5c" stroke-width="1.3"/>
+<text x="1480.0" y="527.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#e7e9ee">① (Max)f = kx·Max</text>
+<text x="1480.0" y="545.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#aab0bd">(May)f = ky·May</text>
+<rect x="1270" y="600" width="420" height="64" rx="10" fill="#2a2f3a" stroke="#454c5c" stroke-width="1.3"/>
+<text x="1480.0" y="627.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#e7e9ee">② Moment for min eccentricity</text>
+<text x="1480.0" y="645.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#aab0bd">M = P·e_min</text>
+<rect x="1270" y="700" width="420" height="46" rx="10" fill="#221b38" stroke="#5c4a9c" stroke-width="1.3"/>
+<text x="1480.0" y="727.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#e3d9ff">Check: Braced or Unbraced ?</text>
+<rect x="1130" y="810" width="260" height="118" rx="10" fill="#2a2f3a" stroke="#454c5c" stroke-width="1.3"/>
+<text x="1260.0" y="837.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#e7e9ee">③ Single curvature:</text>
+<text x="1260.0" y="855.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#aab0bd">M = 0.6M2+0.4M1 ≥ M2</text>
+<text x="1260.0" y="873.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#aab0bd">Double curvature:</text>
+<text x="1260.0" y="891.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#aab0bd">M = 0.6M2-0.4M1 ≥ M2</text>
+<text x="1260.0" y="909.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#aab0bd">(M1&lt;M2, given)</text>
+<rect x="1130" y="940" width="260" height="46" rx="10" fill="#2c1712" stroke="#8a4530" stroke-width="1.3"/>
+<text x="1260.0" y="967.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#ffd3c4">Md = ① + max(②, ③)</text>
+<rect x="1490" y="810" width="260" height="82" rx="10" fill="#2a2f3a" stroke="#454c5c" stroke-width="1.3"/>
+<text x="1620.0" y="837.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#e7e9ee">M1,M2 - Not exist ; given Mx</text>
+<text x="1620.0" y="855.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#aab0bd">and</text>
+<text x="1620.0" y="873.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#aab0bd">My are used directly</text>
+<rect x="1490" y="940" width="260" height="46" rx="10" fill="#2c1712" stroke="#8a4530" stroke-width="1.3"/>
+<text x="1620.0" y="967.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#ffd3c4">Md = ① + max(given, ②)</text>
+<rect x="660" y="1195" width="360" height="64" rx="10" fill="#2c2313" stroke="#8a6a24" stroke-width="1.3"/>
+<text x="840.0" y="1222.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#ffe6ad">For detailing, use IS 456:2000</text>
+<text x="840.0" y="1240.0" text-anchor="middle" font-size="13.5" font-weight="500" fill="#e0b45c">Cl 26.5.3.2 — Page 49</text>
+<text x="160" y="500" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5cbd63">YES</text>
+<text x="630" y="500" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e2664a">NO</text>
+<text x="480.0" y="705" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5cbd63">IN ONE DIRECTION ONLY</text>
+<text x="840.0" y="705" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e2664a">IN BOTH DIRECTIONS</text>
+<text x="1260" y="770" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5cbd63">BRACED</text>
+<text x="1620" y="770" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e2664a">UNBRACED</text>
+</svg>

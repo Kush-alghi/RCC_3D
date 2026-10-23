@@ -76,19 +76,19 @@ export const MEMBER_DATA: Record<string, StructuralMember> = {
   stair: {
     id: 'stair',
     type: 'stair',
-    label: 'Dog-Legged Staircase',
-    subTitle: 'IS 456:2000, Cl. 33 · Longitudinally Loaded',
-    description: 'Stair spanning from landing to landing. Acts as a one-way waist slab. Critical detailing at re-entrant corners to prevent concrete spalling.',
+    label: 'Dog-Legged Staircase (Longitudinally Spanning)',
+    subTitle: 'IS 456:2000, Cl. 33 & SP 34 · Waist Slab Design · Cover: 20 mm',
+    description: 'Staircase flight spanning longitudinally between landing beams/walls. Acts as an inclined one-way flexural waist slab. Critical re-entrant corner detailing prevents brittle cover spalling under cyclic tension.',
     steps: [
-      'Geometrical Design: Proportion R and T (T+2R = 600)',
-      'Trial Depth: span/20 or 50mm per 1m span (min 100-125mm)',
-      'Dead Load: Waist (γD·√(T²+R²)/T) + Steps (½RTγ/T)',
-      'Effective Span (E.S.): C/c length capped at 1m landing max',
-      'Moment Calculation: Mu = wu·l²/8 (Horizontal projection)',
-      'Ast Calculation: Similar to Singly Reinforced Beam',
-      'Detailing: Main soffit steel + Distribution bars',
-      'Junction Rule: Cross bars at flight-landing intersection'
+      'Step 1: Geometrical Proportioning & Ergonomics — Risers R (150–175mm), Going/Treads T (250–300mm), ensuring T + 2R = 550 to 700 mm (stride rule 2R + T ≈ 600 mm).',
+      'Step 2: Preliminary Waist Slab Depth — Effective depth d from span-to-depth deflection limit L/d ≤ α·β·γ·δ (trial L/d ≈ 20 to 25; overall D = d + 20mm cover + φ/2).',
+      'Step 3: Slope Load Transformation — Inclined waist self-weight converted to plan UDL: w_slab,plan = (25·D·√(R²+T²))/T; step self-weight = 0.5·R·25 = 12.5·R kN/m² plan.',
+      'Step 4: Effective Design Span (Le) — IS 456 Cl. 33.1: Case 1 (outer landing supports) Le = c/c span; Case 2 (landing edge beams) Le = G + x + y where x, y ≤ min(landing/2, 1.0m).',
+      'Step 5: Factored Loading & Bending Moments — Factored load wu = 1.5·(w_slab,plan + w_step + FF + LL); Maximum mid-span factored moment Mu = (wu·Le²)/8, Support shear Vu = (wu·Le)/2.',
+      'Step 6: Limiting Depth Check — Verify concrete does not crush in compression: d_req = √(Mu / (Q·fck·b)) ≤ d_provided (Q = 0.138 for Fe 415, 0.133 for Fe 500).',
+      'Step 7: Main & Distribution Reinforcement — Main bottom tensile steel Ast from Mu = 0.87·fy·Ast·d·(1 - fy·Ast/(fck·b·d)) spaced at ≤ min(3d, 300mm); Transverse distribution steel Ast,dist ≥ 0.12%·b·D (HYSD) spaced at ≤ min(5d, 450mm).',
+      'Step 8: Anchorage & Re-entrant Crossing Rule — Tension bars must NEVER bend continuously around inside knuckles. Bottom flight steel crosses straight into the landing top compression zone by Ld; closed stirrups in landing beam.'
     ],
-    code: 'IS 456:2000 Clause 33\n• Cl. 33.1: Effective span for stairs with bearings\n• Cl. 33.2: Load distribution common areas\n• IS 875: LL = 3 kN/m² (Residential) / 5 kN/m² (Public)\n• Detailing: Tension bars must not bend around re-entrant corners\n• SP 34: Crossing reinforcement at flight/landing junctions'
+    code: 'IS 456:2000 & SP 34 Staircase Specifications:\n• Cl. 33.1: Effective Span (Case 1: c/c of landing supports; Case 2: Le = G + x + y with x, y ≤ 1.0 m)\n• Cl. 33.2: Distribution of loading on common landing spaces\n• Cl. 23.2: Span-to-depth deflection control (basic L/d = 20 for simply supported flights)\n• Cl. 26.5.2.1: Minimum secondary distribution reinforcement 0.12% bD (HYSD)\n• Cl. 26.3.3: Maximum bar spacing (Main ≤ min(3d, 300mm); Distribution ≤ min(5d, 450mm))\n• Cl. 26.2.1: Development length Ld = 0.87·fy·φ / (4·τbd) anchored into supporting beams\n• SP 34 (S&T): Re-entrant corner rebar crossing rule to prevent bursting concrete cover'
   },
 };

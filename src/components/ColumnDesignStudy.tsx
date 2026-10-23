@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { InlineMath, BlockMath } from 'react-katex';
-import { Hash, Activity, Minimize2, ShieldCheck, Zap } from 'lucide-react';
+import { Hash, Activity, Minimize2, ShieldCheck, Zap, GitBranch, Maximize2, X } from 'lucide-react';
 
 const ColumnDesignStudy = () => {
-  const [activeTab, setActiveTab] = useState<'theory' | 'slenderness' | 'interaction' | 'detailing' | 'shear'>('theory');
+  const [activeTab, setActiveTab] = useState<'theory' | 'slenderness' | 'interaction' | 'detailing' | 'shear' | 'flowchart'>('theory');
+  const [modalImg, setModalImg] = useState<{ src: string; title: string } | null>(null);
 
   const InteractionDiagramVisual = () => (
     <svg viewBox="0 0 400 300" className="w-full bg-white rounded-xl border border-indigo-100 p-6 my-2 shadow-sm">
@@ -199,6 +200,7 @@ const ColumnDesignStudy = () => {
             { id: 'interaction', label: 'Interaction', icon: Activity },
             { id: 'detailing', label: 'Detailing', icon: ShieldCheck },
             { id: 'shear', label: 'Shear/Ties', icon: Zap },
+            { id: 'flowchart', label: 'Flowchart', icon: GitBranch },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -469,8 +471,121 @@ const ColumnDesignStudy = () => {
               </div>
             </motion.div>
           )}
+
+          {activeTab === 'flowchart' && (
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-6">
+              <div className="flex items-center justify-between border-b border-[#d8cebb] pb-2">
+                <div>
+                  <h3 className="text-sm font-bold text-[#3a2a1a] flex items-center gap-2">
+                    <GitBranch className="w-4 h-4 text-amber-700" />
+                    Master Column Design Tree &amp; Codal Schematics
+                  </h3>
+                  <p className="text-[10px] text-[#7a5a3a]">
+                    Official IS 456:2000 &amp; SP:16 Design Decision Algorithm and Curvature Models
+                  </p>
+                </div>
+              </div>
+
+              {/* Master Flowchart Card */}
+              <div className="p-4 bg-stone-900 text-stone-100 rounded-xl border border-stone-800 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold text-amber-400 uppercase tracking-wide">
+                    Column Design Tree — Revision 3 (Full Flowchart)
+                  </span>
+                  <button
+                    onClick={() => setModalImg({ src: '/assets/aistudio/image_6d75cd5a.png', title: 'Column Design Tree — Revision 3' })}
+                    className="px-2 py-1 bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold rounded text-[10px] flex items-center gap-1 cursor-pointer"
+                  >
+                    <Maximize2 className="w-3 h-3" /> Zoom
+                  </button>
+                </div>
+                <div 
+                  className="cursor-pointer overflow-hidden rounded-lg border border-stone-800"
+                  onClick={() => setModalImg({ src: '/assets/aistudio/image_6d75cd5a.png', title: 'Column Design Tree — Revision 3' })}
+                >
+                  <img
+                    src="/assets/aistudio/image_6d75cd5a.png"
+                    alt="Column Design Tree Flowchart"
+                    className="w-full h-auto object-contain hover:scale-[1.01] transition-transform"
+                  />
+                </div>
+                <p className="text-[9px] text-stone-400 italic">
+                  Routes through Slenderness Ratio (SR), Minimum Eccentricity (emin), Axial vs Uniaxial vs Biaxial paths, and Braced vs Unbraced additional moments.
+                </p>
+              </div>
+
+              {/* Grid of Other 2 Figures */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* Curvature */}
+                <div className="p-3 bg-white rounded-xl border border-[#cdc0aa] space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-bold text-[#3a2a1a] uppercase">1. Curvature Denotation</span>
+                    <button
+                      onClick={() => setModalImg({ src: '/assets/aistudio/image_446896ac.png', title: '1. Single and Double Curvature Denotation' })}
+                      className="text-amber-800 hover:text-black text-[9px] font-bold flex items-center gap-1 cursor-pointer"
+                    >
+                      <Maximize2 className="w-2.5 h-2.5" /> Expand
+                    </button>
+                  </div>
+                  <img
+                    src="/assets/aistudio/image_446896ac.png"
+                    alt="Curvature Denotation"
+                    className="w-full h-auto object-contain rounded border border-stone-100 cursor-pointer"
+                    onClick={() => setModalImg({ src: '/assets/aistudio/image_446896ac.png', title: '1. Single and Double Curvature Denotation' })}
+                  />
+                  <p className="text-[8px] text-[#7a5a3a]">Single Curvature (Mi = 0.6 M2 + 0.4 M1) vs Double Curvature (Mi = 0.6 M2 - 0.4 M1).</p>
+                </div>
+
+                {/* Interaction Diagram */}
+                <div className="p-3 bg-white rounded-xl border border-[#cdc0aa] space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-bold text-[#3a2a1a] uppercase">2. P-M Interaction Diagram</span>
+                    <button
+                      onClick={() => setModalImg({ src: '/assets/aistudio/image_8b3fb5cb.png', title: '2. Interaction Diagram Concept (Pu - Mu Chart)' })}
+                      className="text-amber-800 hover:text-black text-[9px] font-bold flex items-center gap-1 cursor-pointer"
+                    >
+                      <Maximize2 className="w-2.5 h-2.5" /> Expand
+                    </button>
+                  </div>
+                  <img
+                    src="/assets/aistudio/image_8b3fb5cb.png"
+                    alt="Interaction Diagram Concept"
+                    className="w-full h-auto object-contain rounded border border-stone-100 cursor-pointer"
+                    onClick={() => setModalImg({ src: '/assets/aistudio/image_8b3fb5cb.png', title: '2. Interaction Diagram Concept (Pu - Mu Chart)' })}
+                  />
+                  <p className="text-[8px] text-[#7a5a3a]">Shows Compression Controlled Zone, Balanced Point (εc = 0.0035 + steel yields), and Tension Zone.</p>
+                </div>
+              </div>
+            </motion.div>
+          )}
         </AnimatePresence>
       </div>
+
+      {/* Lightbox Modal */}
+      {modalImg && (
+        <div 
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setModalImg(null)}
+        >
+          <div 
+            className="bg-stone-900 text-white rounded-xl max-w-4xl w-full p-4 space-y-3 border border-stone-700 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-stone-700 pb-2">
+              <h4 className="text-xs font-bold text-amber-300">{modalImg.title}</h4>
+              <button 
+                onClick={() => setModalImg(null)}
+                className="p-1 hover:bg-stone-800 rounded text-stone-400 hover:text-white cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="max-h-[75vh] overflow-auto flex items-center justify-center p-2 bg-stone-950 rounded">
+              <img src={modalImg.src} alt={modalImg.title} className="max-h-[70vh] w-auto object-contain" />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

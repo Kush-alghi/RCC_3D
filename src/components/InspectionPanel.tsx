@@ -98,10 +98,10 @@ const InspectionPanel = () => {
         {modalType && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
+              initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-[#f5f0e8] border border-[#c8b898] rounded-2xl w-full max-w-2xl max-h-[85vh] flex flex-col shadow-2xl"
+              exit={{ scale: 0.95, opacity: 0 }}
+              className="bg-[#f5f0e8] border border-[#c8b898] rounded-2xl w-full max-w-5xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden"
             >
               <div className="p-4 border-b border-[#d8cebb] flex items-center justify-between">
                 <h2 className="font-bold text-[#3a2a1a] flex items-center gap-2">
@@ -134,7 +134,7 @@ const InspectionPanel = () => {
                     {selectedMember.code}
                   </div>
                 ) : (
-                  <div className="h-[550px]">
+                  <div className="h-[620px]">
                     {selectedMember.type === 'beam' ? (
                       <BeamDesignStudy />
                     ) : selectedMember.type === 'slab' ? (
